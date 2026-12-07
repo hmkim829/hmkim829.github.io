@@ -444,7 +444,7 @@
         </a>
         <div class="nav-right">
             <a href="/read/" class="nav-read-link">성경 66권</a>
-            <a href="/download/?src=home_nav" class="btn-nav-download js-store-link">
+            <a href="https://play.google.com/store/apps/details?id=com.boazlab.nudgebible&referrer=utm_source%3Dweb_seo%26utm_medium%3Dreferral%26utm_campaign%3Dhome_nav" target="_blank" class="btn-nav-download js-store-link">
                 앱 다운로드
             </a>
         </div>
@@ -544,7 +544,7 @@
         <div class="footer-links">
             <a href="/read/">성경 66권 읽기</a>
             <span>•</span>
-            <a href="/download/?src=home_footer">앱 다운로드</a>
+            <a href="https://play.google.com/store/apps/details?id=com.boazlab.nudgebible&referrer=utm_source%3Dweb_seo%26utm_medium%3Dreferral%26utm_campaign%3Dhome_footer" target="_blank" class="js-store-link">Google Play 스토어</a>
             <span>•</span>
             <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank">개인정보처리방침</a>
             <span>•</span>
@@ -552,5 +552,20 @@
         </div>
     </footer>
 
+    <!-- IOS_SMART_LINK_START -->
+    <script>
+      (function () {
+        var IOS_LIVE = false;
+        var IOS_URL = "https://apps.apple.com/kr/app/id6843676686";
+        var ua = navigator.userAgent || "";
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (!isIOS) return;
+        document.querySelectorAll("a.js-store-link").forEach(function (a) {
+          a.href = IOS_LIVE ? IOS_URL : "/download/?src=home_ios";
+          if (!IOS_LIVE) a.removeAttribute("target");
+        });
+      })();
+    </script>
+    <!-- IOS_SMART_LINK_END -->
 </body>
 </html>
