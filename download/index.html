@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>넛지성경 무료 다운로드 (Android · iOS) | AI 쉬운 성경 &amp; 맞춤 통독</title>
+  <meta name="description" content="어려운 개역한글을 쉬운 현대어로 나란히 읽는 넛지성경 앱. Android Google Play 및 iOS App Store 통합 다운로드 페이지.">
+  <link rel="canonical" href="https://hmkim829.github.io/download/">
+  <meta property="og:site_name" content="넛지성경">
+  <meta property="og:title" content="넛지성경 무료 다운로드 (Android · iOS) | AI 쉬운 성경 &amp; 맞춤 통독">
+  <meta property="og:description" content="어려운 개역한글을 쉬운 현대어로 나란히 읽는 넛지성경 앱. Android Google Play 및 iOS App Store 통합 다운로드 페이지.">
+  <meta property="og:url" content="https://hmkim829.github.io/download/">
+  <meta property="og:image" content="https://hmkim829.github.io/icon.png">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="넛지성경 무료 다운로드 (Android · iOS) | AI 쉬운 성경 &amp; 맞춤 통독">
+  <meta name="twitter:description" content="어려운 개역한글을 쉬운 현대어로 나란히 읽는 넛지성경 앱. Android Google Play 및 iOS App Store 통합 다운로드 페이지.">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/seo.css">
+</head>
+<body style="padding-bottom: 0;">
+  <nav class="site-nav">
+    <a href="/" class="brand">
+      <img src="/icon.png" alt="넛지성경" class="brand-icon">
+      <span class="brand-title">넛지성경</span>
+    </a>
+    <div class="nav-actions">
+      <a href="/read/" class="nav-link">성경 66권</a>
+      <a href="/download/?src=download_nav" class="btn-nav">앱 무료 설치</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="download-box">
+      <img src="/icon.png" alt="넛지성경">
+      <h1>넛지성경 무료 설치</h1>
+      <p class="subtitle">어려운 개역한글 바로 아래에서<br><strong>쉬운 현대어 풀이</strong>를 나란히 읽어보세요.</p>
+      <div id="statusBanner" class="status-banner"></div>
+      <div class="store-stack">
+        <a id="androidBtn" href="https://play.google.com/store/apps/details?id=com.boazlab.nudgebible&referrer=utm_source%3Dweb_seo%26utm_medium%3Dreferral%26utm_campaign%3Ddownload_page" class="btn-primary">Google Play에서 무료 다운로드 (Android)</a>
+        <span id="iosBtn" class="btn-secondary" style="opacity:0.75;cursor:default;">iPhone (App Store) — 출시 심사 진행 중</span>
+        <a href="/read/" class="btn-secondary">📖 웹에서 성경 66권 먼저 읽어보기</a>
+      </div>
+      <p class="store-note">오프라인 읽기 · 0.01초 초고속 검색 · 맞춤형 통독 플랜 · 큰글자/다크모드 지원</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 HM Lab · 넛지성경 (Nudge Bible). 개역한글(1961, 퍼블릭 도메인) 및 넛지 AI 현대어 풀이 제공.</p>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <span>•</span>
+      <a href="/read/">성경 66권 목차</a>
+      <span>•</span>
+      <a href="/download/?src=footer">앱 다운로드</a>
+      <span>•</span>
+      <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var IOS_LIVE = false;
+      var IOS_URL = "https://apps.apple.com/kr/app/id6843676686";
+      var params = new URLSearchParams(window.location.search);
+      var rawSrc = (params.get("src") || "web_direct").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || "web_direct";
+      var referrer = encodeURIComponent("utm_source=web_seo&utm_medium=referral&utm_campaign=" + rawSrc);
+      var androidUrl = "https://play.google.com/store/apps/details?id=com.boazlab.nudgebible&referrer=" + referrer;
+
+      var androidBtn = document.getElementById("androidBtn");
+      if (androidBtn) androidBtn.href = androidUrl;
+
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var banner = document.getElementById("statusBanner");
+
+      if (isAndroid) {
+        banner.style.display = "block";
+        banner.innerHTML = "Android 기기가 감지되었습니다. <strong>Google Play 스토어</strong>로 이동합니다...";
+        setTimeout(function () {
+          window.location.href = androidUrl;
+        }, 250);
+      } else if (isIOS) {
+        banner.style.display = "block";
+        if (IOS_LIVE) {
+          banner.innerHTML = "iPhone/iPad 기기가 감지되었습니다. <strong>Apple App Store</strong>로 이동합니다...";
+          setTimeout(function () {
+            window.location.href = IOS_URL;
+          }, 250);
+        } else {
+          banner.innerHTML = "<strong>iOS 버전이 현재 Apple App Store 심사 중</strong>입니다. 곧 오픈될 예정이니, 그동안 아래 <strong>웹 성경 읽기</strong>로 쉬운 풀이를 먼저 체험해 보세요!";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

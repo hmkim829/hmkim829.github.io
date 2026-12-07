@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /bible/
+
+Sitemap: https://hmkim829.github.io/sitemap.xml
