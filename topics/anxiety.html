@@ -24,6 +24,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/seo.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GYFE9LDEL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9GYFE9LDEL');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) {
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
+          var srcMatch = href.match(/[?&]src=([^&]+)/);
+          gtag('event', 'click_app_download', {
+            link_url: href,
+            link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            page_path: window.location.pathname,
+            transport_type: 'beacon'
+          });
+        }
+      }
+      var copyBtn = e.target && e.target.closest ? e.target.closest('.btn-copy') : null;
+      if (copyBtn) {
+        gtag('event', 'web_copy_verse', {
+          page_path: window.location.pathname
+        });
+      }
+    });
+  </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주제별 말씀", "item": "https://hmkim829.github.io/topics/"}, {"@type": "ListItem", "position": 3, "name": "불안·두려움·염려", "item": "https://hmkim829.github.io/topics/anxiety.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "마음이 불안하고 두려울 때 평안을 주는 성경구절", "description": "걱정과 두려움이 밀려올 때 마음을 붙잡아 주는 평안의 말씀을 개역한글과 쉬운 현대어로 함께 읽으세요.", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/topics/anxiety.html"}</script>
 </head>

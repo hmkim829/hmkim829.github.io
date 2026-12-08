@@ -24,6 +24,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/seo.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GYFE9LDEL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9GYFE9LDEL');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) {
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
+          var srcMatch = href.match(/[?&]src=([^&]+)/);
+          gtag('event', 'click_app_download', {
+            link_url: href,
+            link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            page_path: window.location.pathname,
+            transport_type: 'beacon'
+          });
+        }
+      }
+      var copyBtn = e.target && e.target.closest ? e.target.closest('.btn-copy') : null;
+      if (copyBtn) {
+        gtag('event', 'web_copy_verse', {
+          page_path: window.location.pathname
+        });
+      }
+    });
+  </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "성경 66권", "item": "https://hmkim829.github.io/read/"}, {"@type": "ListItem", "position": 3, "name": "시편", "item": "https://hmkim829.github.io/read/psalms/"}, {"@type": "ListItem", "position": 4, "name": "시편 52편", "item": "https://hmkim829.github.io/read/psalms/52.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "시편 52편 개역한글 및 쉬운 현대어 풀이", "description": "시편 52편 (시편 52장) 개역한글 전체(9절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. \"(에돔 사람 도엑이 사울에게 가서 '다윗이 아히멜렉의 집에 왔습니다' 하고 알렸을 때에 다윗이 지은 마스길 시, 지휘자를 따라 부른 노래) ...\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/psalms/52.html"}</script>
 </head>

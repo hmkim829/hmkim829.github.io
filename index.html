@@ -807,6 +807,37 @@
             }
         }
     </style>
+    <!-- GA4_START -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GYFE9LDEL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9GYFE9LDEL');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) {
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
+          var srcMatch = href.match(/[?&]src=([^&]+)/);
+          gtag('event', 'click_app_download', {
+            link_url: href,
+            link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            page_path: window.location.pathname,
+            transport_type: 'beacon'
+          });
+        }
+      }
+      var copyBtn = e.target && e.target.closest ? e.target.closest('.btn-copy') : null;
+      if (copyBtn) {
+        gtag('event', 'web_copy_verse', {
+          page_path: window.location.pathname
+        });
+      }
+    });
+  </script>
+    <!-- GA4_END -->
 </head>
 <body>
 
