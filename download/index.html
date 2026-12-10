@@ -74,7 +74,7 @@
       <div id="statusBanner" class="status-banner"></div>
       <div class="store-stack">
         <a id="androidBtn" href="https://play.google.com/store/apps/details?id=com.boazlab.nudgebible&referrer=utm_source%3Dweb_seo%26utm_medium%3Dreferral%26utm_campaign%3Ddownload_page" class="btn-primary">Google Play에서 무료 다운로드 (Android)</a>
-        <span id="iosBtn" class="btn-secondary" style="opacity:0.75;cursor:default;">iPhone (App Store) — 출시 심사 진행 중</span>
+        <a id="iosBtn" href="https://apps.apple.com/kr/app/id6843676686" class="btn-primary">App Store에서 무료 다운로드 (iPhone)</a>
         <a href="/read/" class="btn-secondary">📖 웹에서 성경 66권 먼저 읽어보기</a>
       </div>
       <p class="store-note">오프라인 읽기 · 0.01초 초고속 검색 · 맞춤형 통독 플랜 · 큰글자/다크모드 지원</p>
@@ -96,7 +96,7 @@
   </footer>
   <script>
     (function () {
-      var IOS_LIVE = false;
+      var IOS_LIVE = true;
       var IOS_URL = "https://apps.apple.com/kr/app/id6843676686";
       var params = new URLSearchParams(window.location.search);
       var rawSrc = (params.get("src") || "web_direct").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || "web_direct";
