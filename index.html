@@ -883,9 +883,6 @@
                 App Store에서 무료 다운로드
             </a>
             <!-- IOS_BTN_END -->
-            <a href="/read/" class="btn-cta-secondary">
-                📖 웹에서 성경 66권 읽기
-            </a>
         </div>
         <div class="trust-strip">
             <span>✓ 66권 전권 무료</span>
@@ -905,9 +902,7 @@
             <div class="demo-tabs" id="demoTabs">
                 <button type="button" class="demo-tab active" data-idx="0">시편 23:1</button>
                 <button type="button" class="demo-tab" data-idx="1">이사야 41:10</button>
-                <button type="button" class="demo-tab" data-idx="2">로마서 8:28</button>
-                <button type="button" class="demo-tab" data-idx="3">빌립보서 4:6</button>
-                <button type="button" class="demo-tab" data-idx="4">요한복음 3:16</button>
+                <button type="button" class="demo-tab" data-idx="2">빌립보서 4:6</button>
             </div>
             <div class="demo-compare">
                 <div class="demo-pane">
@@ -920,8 +915,8 @@
                 </div>
             </div>
             <div class="demo-footer">
-                <a href="/read/psalms/23.html" class="demo-link" id="demoChapterLink">📖 시편 23편 전체 읽어보기 →</a>
-                <button type="button" class="demo-copy-btn" id="demoCopyBtn">📋 이 구절 복사</button>
+                <a href="/read/psalms/23.html" class="demo-link" id="demoChapterLink">📖 시편 23편 맛보기 →</a>
+                <a href="/download/?src=home_demo" class="demo-link">📱 앱에서 66권 전체 보기 →</a>
             </div>
         </div>
     </section>
@@ -1081,47 +1076,30 @@
             krv: "여호와는 나의 목자시니 내가 부족함이 없으리로다",
             nudge: "여호와는 나의 목자이시니, 내게 부족함이 전혀 없습니다.",
             href: "/read/psalms/23.html",
-            label: "시편 23편 전체 읽어보기 →"
+            label: "시편 23편 맛보기 →"
           },
           {
             ref: "이사야 41장 10절",
             krv: "두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라",
             nudge: "두려워하지 마라, 내가 너와 항상 함께한다! 놀라지 마라, 나는 네 하나님이 됨이다! 내가 너를 굳세게 해줄 것이며 참으로 너를 도와줄 것이다. 참으로 나의 의로운 오른손으로 너를 굳게 붙들어 줄 것이다!",
             href: "/read/isaiah/41.html",
-            label: "이사야 41장 전체 읽어보기 →"
-          },
-          {
-            ref: "로마서 8장 28절",
-            krv: "우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라",
-            nudge: "우리는 이 흔들리지 않는 진리를 확신합니다. 하나님을 진심으로 사랑하는 사람들, 곧 그분의 영원하고 선하신 목적과 계획에 따라 부르심을 받은 사람들에게는, 인생의 온갖 기쁨과 슬픔, 성공과 시련 등 모든 일들이 결국에는 서로 맞물리고 합력하여 궁극적인 최선의 선을 이루어냅니다!",
-            href: "/read/romans/8.html",
-            label: "로마서 8장 전체 읽어보기 →"
+            label: "이사야 41장 맛보기 →"
           },
           {
             ref: "빌립보서 4장 6절",
             krv: "아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라",
             nudge: "아무것도 염려하지 마십시오! 오직 모든 일에 감사하는 마음으로 기도와 간구를 올리며, 여러분이 필요로 하는 모든 것을 하나님께 솔직하게 아뢰십시오!",
             href: "/read/philippians/4.html",
-            label: "빌립보서 4장 전체 읽어보기 →"
-          },
-          {
-            ref: "요한복음 3장 16절",
-            krv: "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라",
-            nudge: "하나님께서는 타락하고 부패한 이 세상을 이토록 극진하게 사랑하셔서, 자신의 하나뿐인 외아들(독생자)을 십자가 대속 제물로 아낌없이 내어주셨다. 이는 그 아들을 온전히 믿는 자마다 죄로 인해 영원히 멸망하지 않고, 영원한 참 생명을 얻도록 하려는 것이다!",
-            href: "/read/john/3.html",
-            label: "요한복음 3장 전체 읽어보기 →"
+            label: "빌립보서 4장 맛보기 →"
           }
         ];
 
-        var cur = 0;
         var krvEl = document.getElementById("demoKrv");
         var nudgeEl = document.getElementById("demoNudge");
         var linkEl = document.getElementById("demoChapterLink");
-        var copyBtn = document.getElementById("demoCopyBtn");
         var tabs = document.querySelectorAll("#demoTabs .demo-tab");
 
         function render(idx) {
-          cur = idx;
           var s = SAMPLES[idx];
           krvEl.textContent = s.krv;
           nudgeEl.textContent = s.nudge;
@@ -1137,20 +1115,6 @@
             render(Number(btn.getAttribute("data-idx") || 0));
           });
         });
-
-        if (copyBtn) {
-          copyBtn.addEventListener("click", function () {
-            var s = SAMPLES[cur];
-            var text = s.krv + "\n[쉬운 풀이] " + s.nudge + "\n— " + s.ref + " (넛지성경 https://hmkim829.github.io" + s.href + ")";
-            var done = function () {
-              copyBtn.textContent = "복사 완료 ✓";
-              setTimeout(function () { copyBtn.textContent = "📋 이 구절 복사"; }, 1600);
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(done).catch(function () {});
-            }
-          });
-        }
 
         render(0);
       })();
