@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });

@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -99,8 +140,22 @@
       var IOS_LIVE = true;
       var IOS_URL = "https://apps.apple.com/kr/app/id6843676686";
       var params = new URLSearchParams(window.location.search);
-      var rawSrc = (params.get("src") || "web_direct").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || "web_direct";
-      var referrer = encodeURIComponent("utm_source=web_seo&utm_medium=referral&utm_campaign=" + rawSrc);
+      function clean(v) {
+        return (v || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+      }
+      var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+      var rawSrc = clean(params.get("src")) || "web_direct";
+      var utmSource = clean(params.get("utm_source")) || (savedUtm && savedUtm.utm_source) || "web_seo";
+      var utmMedium = clean(params.get("utm_medium")) || (savedUtm && savedUtm.utm_medium) || (utmSource === "web_seo" ? "referral" : "social");
+      var utmCampaign = clean(params.get("utm_campaign")) || (savedUtm && savedUtm.utm_campaign) || rawSrc;
+      var utmContent = clean(params.get("utm_content")) || (savedUtm && savedUtm.utm_content) || "";
+      var refParts = [
+        "utm_source=" + utmSource,
+        "utm_medium=" + utmMedium,
+        "utm_campaign=" + utmCampaign
+      ];
+      if (utmContent) refParts.push("utm_content=" + utmContent);
+      var referrer = encodeURIComponent(refParts.join("&"));
       var androidUrl = "https://play.google.com/store/apps/details?id=com.boazlab.nudgebible&referrer=" + referrer;
 
       var androidBtn = document.getElementById("androidBtn");
@@ -115,7 +170,15 @@
         banner.style.display = "block";
         banner.innerHTML = "Android 기기가 감지되었습니다. <strong>Google Play 스토어</strong>로 이동합니다...";
         if (typeof gtag === "function") {
-          gtag("event", "auto_redirect_store", { target_os: "android", link_source: rawSrc, transport_type: "beacon" });
+          gtag("event", "auto_redirect_store", {
+            target_os: "android",
+            link_source: rawSrc,
+            utm_source: utmSource,
+            utm_medium: utmMedium,
+            utm_campaign: utmCampaign,
+            utm_content: utmContent,
+            transport_type: "beacon"
+          });
         }
         setTimeout(function () {
           window.location.href = androidUrl;
@@ -125,14 +188,27 @@
         if (IOS_LIVE) {
           banner.innerHTML = "iPhone/iPad 기기가 감지되었습니다. <strong>Apple App Store</strong>로 이동합니다...";
           if (typeof gtag === "function") {
-            gtag("event", "auto_redirect_store", { target_os: "ios", link_source: rawSrc, transport_type: "beacon" });
+            gtag("event", "auto_redirect_store", {
+              target_os: "ios",
+              link_source: rawSrc,
+              utm_source: utmSource,
+              utm_medium: utmMedium,
+              utm_campaign: utmCampaign,
+              utm_content: utmContent,
+              transport_type: "beacon"
+            });
           }
           setTimeout(function () {
             window.location.href = IOS_URL;
           }, 350);
         } else {
           if (typeof gtag === "function") {
-            gtag("event", "ios_prelaunch_visit", { link_source: rawSrc });
+            gtag("event", "ios_prelaunch_visit", {
+              link_source: rawSrc,
+              utm_source: utmSource,
+              utm_campaign: utmCampaign,
+              utm_content: utmContent
+            });
           }
           banner.innerHTML = "<strong>iOS 버전이 현재 Apple App Store 심사 중</strong>입니다. 곧 오픈될 예정이니, 그동안 아래 <strong>웹 성경 읽기</strong>로 쉬운 풀이를 먼저 체험해 보세요!";
         }

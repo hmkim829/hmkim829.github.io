@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -75,7 +116,7 @@
     <header class="page-header">
       <div class="badge">🌿 상황별 큐레이션 · 개역한글 &amp; 쉬운 현대어 대조</div>
       <h1 class="page-title">상황·주제별 성경구절 모음</h1>
-      <p class="page-desc">지금 마음과 상황에 꼭 맞는 성경 말씀을 개역한글과 넛지 AI 쉬운 현대어 맛보기로 확인하고, 전체 말씀과 묵상 기능은 앱에서 무료로 이용해 보세요.</p>
+      <p class="page-desc">지금 마음과 상황에 꼭 맞는 성경 말씀을 개역한글 원문과 넛지 AI 쉬운 현대어 풀이로 함께 묵상해 보세요. 말씀 복사 버튼으로 카카오톡에 바로 나누실 수 있습니다.</p>
     </header>
 
     <section class="topic-grid">

@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>에스더 10장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경</title>
-  <meta name="description" content="에스더 10장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~1절). 전체 3절은 넛지성경 앱에서 무료 제공. &quot;아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.&quot;">
+  <title>에스더 10장 개역한글 · 쉬운 현대어 풀이 | 넛지성경</title>
+  <meta name="description" content="에스더 10장 개역한글 전체(3절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.&quot;">
   <link rel="canonical" href="https://hmkim829.github.io/read/esther/10.html">
   <link rel="alternate" type="application/rss+xml" title="넛지성경 RSS" href="https://hmkim829.github.io/rss.xml">
   <meta property="og:site_name" content="넛지성경">
-  <meta property="og:title" content="에스더 10장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta property="og:description" content="에스더 10장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~1절). 전체 3절은 넛지성경 앱에서 무료 제공. &quot;아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.&quot;">
+  <meta property="og:title" content="에스더 10장 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta property="og:description" content="에스더 10장 개역한글 전체(3절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.&quot;">
   <meta property="og:url" content="https://hmkim829.github.io/read/esther/10.html">
   <meta property="og:image" content="https://hmkim829.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="에스더 10장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta name="twitter:description" content="에스더 10장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~1절). 전체 3절은 넛지성경 앱에서 무료 제공. &quot;아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.&quot;">
+  <meta name="twitter:title" content="에스더 10장 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta name="twitter:description" content="에스더 10장 개역한글 전체(3절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.&quot;">
   <meta name="twitter:image" content="https://hmkim829.github.io/og-card.png">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -54,7 +95,7 @@
     });
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "성경 66권", "item": "https://hmkim829.github.io/read/"}, {"@type": "ListItem", "position": 3, "name": "에스더", "item": "https://hmkim829.github.io/read/esther/"}, {"@type": "ListItem", "position": 4, "name": "에스더 10장", "item": "https://hmkim829.github.io/read/esther/10.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "에스더 10장 개역한글 및 쉬운 현대어 풀이", "description": "에스더 10장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~1절). 전체 3절은 넛지성경 앱에서 무료 제공. \"아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/esther/10.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "에스더 10장 개역한글 및 쉬운 현대어 풀이", "description": "에스더 10장 개역한글 전체(3절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. \"아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/esther/10.html"}</script>
 </head>
 <body>
   <nav class="site-nav">
@@ -77,9 +118,9 @@
     </div>
 
     <header class="page-header">
-      <div class="badge">구약성경 · 에스더 10장 · 총 3절 (앞 1절 맛보기)</div>
+      <div class="badge">구약성경 · 에스더 10장 · 총 3절</div>
       <h1 class="page-title">에스더 10장 개역한글 · 쉬운 현대어 풀이</h1>
-      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~1절 맛보기)를 비교해 보세요. 전체 본문과 쉬운 풀이는 앱에서 무료로 제공됩니다.</p>
+      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~3절 맛보기)를 나란히 비교하며 읽어보세요.</p>
     </header>
 
     <section class="verse-list">
@@ -89,50 +130,62 @@
           <div class="verse-content">
             <p class="krv-text">아하수에로왕이 그 본토와 바다 섬들로 공을 바치게 하였더라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="아하수에로왕이 그 본토와 바다 섬들로 공을 바치게 하였더라
+[쉬운 풀이] 아하수에로 왕은 제국의 본토뿐만 아니라, 저 먼 바다의 섬들에 이르기까지 막강한 권세로 조공을 바치게 하였습니다.
+— 에스더 10장 1절 (넛지성경 https://hmkim829.github.io/read/esther/10.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v2">
+        <div class="verse-row">
+          <span class="verse-num">2</span>
+          <div class="verse-content">
+            <p class="krv-text">왕의 능력의 모든 행적과 모르드개를 높여 존귀케 한 사적이 메대와 바사 열왕의 일기에 기록되지 아니하였느냐</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">왕의 막강한 능력과 위대한 모든 치적, 그리고 왕이 모르드개를 파격적으로 높여 존귀하게 세운 영광스러운 사적들은, 모두 메대와 페르시아 왕들의 공식 실록인 &#x27;역대지략&#x27;에 상세하게 기록되어 있지 아니합니까?</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="왕의 능력의 모든 행적과 모르드개를 높여 존귀케 한 사적이 메대와 바사 열왕의 일기에 기록되지 아니하였느냐
+[쉬운 풀이] 왕의 막강한 능력과 위대한 모든 치적, 그리고 왕이 모르드개를 파격적으로 높여 존귀하게 세운 영광스러운 사적들은, 모두 메대와 페르시아 왕들의 공식 실록인 &#x27;역대지략&#x27;에 상세하게 기록되어 있지 아니합니까?
+— 에스더 10장 2절 (넛지성경 https://hmkim829.github.io/read/esther/10.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v3">
+        <div class="verse-row">
+          <span class="verse-num">3</span>
+          <div class="verse-content">
+            <p class="krv-text">유다인 모르드개가 아하수에로왕의 다음이 되고 유다인 중에 존대하여 그 허다한 형제에게 굄을 받고 그 백성의 이익을 도모하며 그 모든 종족을 안위하였더라</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">유다 사람 모르드개는 아하수에로 왕의 뒤를 잇는 제국의 제이인자 국무총리가 되었고, 유다인들 사이에서 위대하게 존경을 받았으며, 수많은 동포 형제들에게 지극한 사랑과 존경을 받았습니다. 그는 평생 동안 자기 백성의 참된 유익과 행복을 도모하였고, 자기의 모든 민족에게 참된 평화와 안녕을 베풀어 주었습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="유다인 모르드개가 아하수에로왕의 다음이 되고 유다인 중에 존대하여 그 허다한 형제에게 굄을 받고 그 백성의 이익을 도모하며 그 모든 종족을 안위하였더라
+[쉬운 풀이] 유다 사람 모르드개는 아하수에로 왕의 뒤를 잇는 제국의 제이인자 국무총리가 되었고, 유다인들 사이에서 위대하게 존경을 받았으며, 수많은 동포 형제들에게 지극한 사랑과 존경을 받았습니다. 그는 평생 동안 자기 백성의 참된 유익과 행복을 도모하였고, 자기의 모든 민족에게 참된 평화와 안녕을 베풀어 주었습니다.
+— 에스더 10장 3절 (넛지성경 https://hmkim829.github.io/read/esther/10.html)">📋 복사</button>
             </div>
           </div>
         </div>
       </article>
     </section>
 
-    <div class="locked-preview-wrap">
-      <div class="locked-preview-list">
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">2</span>
-            <div class="verse-content">
-              <p class="krv-text">왕의 능력의 모든 행적과 모르드개를 높여 존귀케 한 사적이 메대와…</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 에스더 10장 2절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">3</span>
-            <div class="verse-content">
-              <p class="krv-text">유다인 모르드개가 아하수에로왕의 다음이 되고 유다인 중에 존대하여…</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 에스더 10장 3절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="locked-preview-fade">
-        <span class="locked-pill">🔒 나머지 2절(2~3절)은 앱에서 무료로 이어보기</span>
-      </div>
-    </div>
+
 
     <section class="cta-card">
-      <h2>에스더 10장 나머지 2절을 앱에서 막힘없이 읽어보세요</h2>
-      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 에스더 10장 전체(3절)와 성경 66권의 개역한글 · 쉬운 현대어 풀이를 <strong>회원가입 없이 무료·오프라인</strong>으로 보실 수 있습니다.</p>
-      <a href="/download/?src=read_esther_10_mid" class="btn-primary">📱 넛지성경 앱에서 전체 3절 이어보기</a>
+      <h2>매일 말씀 묵상과 통독, 넛지성경 앱으로 시작하세요</h2>
+      <p>개역한글 &amp; 넛지 AI 쉬운 성경 나란히 보기 · 0.01초 전권 검색 · 30일/100일/1년 맞춤 통독 플랜 · 큰글자 &amp; 다크모드 무료 지원</p>
+      <a href="/download/?src=read_esther_10_bottom" class="btn-primary">넛지성경 무료 다운로드</a>
     </section>
 
     <nav class="chapter-nav" aria-label="성경 장 이동">
@@ -167,5 +220,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

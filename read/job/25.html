@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>욥기 25장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경</title>
-  <meta name="description" content="욥기 25장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 6절은 넛지성경 앱에서 무료 제공. &quot;수아 사람 빌닷이 말을 받았습니다.&quot;">
+  <title>욥기 25장 개역한글 · 쉬운 현대어 풀이 | 넛지성경</title>
+  <meta name="description" content="욥기 25장 개역한글 전체(6절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;수아 사람 빌닷이 말을 받았습니다.&quot;">
   <link rel="canonical" href="https://hmkim829.github.io/read/job/25.html">
   <link rel="alternate" type="application/rss+xml" title="넛지성경 RSS" href="https://hmkim829.github.io/rss.xml">
   <meta property="og:site_name" content="넛지성경">
-  <meta property="og:title" content="욥기 25장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta property="og:description" content="욥기 25장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 6절은 넛지성경 앱에서 무료 제공. &quot;수아 사람 빌닷이 말을 받았습니다.&quot;">
+  <meta property="og:title" content="욥기 25장 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta property="og:description" content="욥기 25장 개역한글 전체(6절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;수아 사람 빌닷이 말을 받았습니다.&quot;">
   <meta property="og:url" content="https://hmkim829.github.io/read/job/25.html">
   <meta property="og:image" content="https://hmkim829.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="욥기 25장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta name="twitter:description" content="욥기 25장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 6절은 넛지성경 앱에서 무료 제공. &quot;수아 사람 빌닷이 말을 받았습니다.&quot;">
+  <meta name="twitter:title" content="욥기 25장 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta name="twitter:description" content="욥기 25장 개역한글 전체(6절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;수아 사람 빌닷이 말을 받았습니다.&quot;">
   <meta name="twitter:image" content="https://hmkim829.github.io/og-card.png">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -54,7 +95,7 @@
     });
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "성경 66권", "item": "https://hmkim829.github.io/read/"}, {"@type": "ListItem", "position": 3, "name": "욥기", "item": "https://hmkim829.github.io/read/job/"}, {"@type": "ListItem", "position": 4, "name": "욥기 25장", "item": "https://hmkim829.github.io/read/job/25.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "욥기 25장 개역한글 및 쉬운 현대어 풀이", "description": "욥기 25장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 6절은 넛지성경 앱에서 무료 제공. \"수아 사람 빌닷이 말을 받았습니다.\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/job/25.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "욥기 25장 개역한글 및 쉬운 현대어 풀이", "description": "욥기 25장 개역한글 전체(6절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. \"수아 사람 빌닷이 말을 받았습니다.\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/job/25.html"}</script>
 </head>
 <body>
   <nav class="site-nav">
@@ -77,9 +118,9 @@
     </div>
 
     <header class="page-header">
-      <div class="badge">구약성경 · 욥기 25장 · 총 6절 (앞 3절 맛보기)</div>
+      <div class="badge">구약성경 · 욥기 25장 · 총 6절</div>
       <h1 class="page-title">욥기 25장 개역한글 · 쉬운 현대어 풀이</h1>
-      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~3절 맛보기)를 비교해 보세요. 전체 본문과 쉬운 풀이는 앱에서 무료로 제공됩니다.</p>
+      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~5절 맛보기)를 나란히 비교하며 읽어보세요.</p>
     </header>
 
     <section class="verse-list">
@@ -89,8 +130,14 @@
           <div class="verse-content">
             <p class="krv-text">수아 사람 빌닷이 대답하여 가로되</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">수아 사람 빌닷이 말을 받았습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="수아 사람 빌닷이 대답하여 가로되
+[쉬운 풀이] 수아 사람 빌닷이 말을 받았습니다.
+— 욥기 25장 1절 (넛지성경 https://hmkim829.github.io/read/job/25.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -101,8 +148,14 @@
           <div class="verse-content">
             <p class="krv-text">하나님은 권능과 위엄을 가지셨고 지극히 높은 곳에서 화평을 베푸시느니라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">&quot;주권과 위엄이 하나님께 있으니, 그분은 저 높은 하늘에서 평화를 이루시는 분이시다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="하나님은 권능과 위엄을 가지셨고 지극히 높은 곳에서 화평을 베푸시느니라
+[쉬운 풀이] &quot;주권과 위엄이 하나님께 있으니, 그분은 저 높은 하늘에서 평화를 이루시는 분이시다.
+— 욥기 25장 2절 (넛지성경 https://hmkim829.github.io/read/job/25.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -113,50 +166,81 @@
           <div class="verse-content">
             <p class="krv-text">그 군대를 어찌 계수할 수 있으랴 그 광명의 비췸을 입지 않은 자가 누구냐</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">그분의 군대를 어찌 다 셀 수 있겠으며, 그분의 빛이 비추지 않는 곳이 어디에 있겠느냐?</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="그 군대를 어찌 계수할 수 있으랴 그 광명의 비췸을 입지 않은 자가 누구냐
+[쉬운 풀이] 그분의 군대를 어찌 다 셀 수 있겠으며, 그분의 빛이 비추지 않는 곳이 어디에 있겠느냐?
+— 욥기 25장 3절 (넛지성경 https://hmkim829.github.io/read/job/25.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v4">
+        <div class="verse-row">
+          <span class="verse-num">4</span>
+          <div class="verse-content">
+            <p class="krv-text">그런즉 하나님 앞에서 사람이 어찌 의롭다 하며 부녀에게서 난 자가 어찌 깨끗하다 하랴</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">그렇다면 사람이 어찌 하나님 앞에서 의로울 수 있겠으며, 여인에게서 태어난 자가 어찌 깨끗할 수 있겠느냐?</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="그런즉 하나님 앞에서 사람이 어찌 의롭다 하며 부녀에게서 난 자가 어찌 깨끗하다 하랴
+[쉬운 풀이] 그렇다면 사람이 어찌 하나님 앞에서 의로울 수 있겠으며, 여인에게서 태어난 자가 어찌 깨끗할 수 있겠느냐?
+— 욥기 25장 4절 (넛지성경 https://hmkim829.github.io/read/job/25.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v5">
+        <div class="verse-row">
+          <span class="verse-num">5</span>
+          <div class="verse-content">
+            <p class="krv-text">하나님의 눈에는 달이라도 명랑치 못하고 별도 깨끗지 못하거든</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">보라, 그분의 눈에는 달빛조차 밝지 못하고, 별들도 순결하지 못하거늘,</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="하나님의 눈에는 달이라도 명랑치 못하고 별도 깨끗지 못하거든
+[쉬운 풀이] 보라, 그분의 눈에는 달빛조차 밝지 못하고, 별들도 순결하지 못하거늘,
+— 욥기 25장 5절 (넛지성경 https://hmkim829.github.io/read/job/25.html)">📋 복사</button>
             </div>
           </div>
         </div>
       </article>
     </section>
 
-    <div class="locked-preview-wrap">
-      <div class="locked-preview-list">
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">4</span>
-            <div class="verse-content">
-              <p class="krv-text">그런즉 하나님 앞에서 사람이 어찌 의롭다 하며 부녀에게서 난 자가…</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 욥기 25장 4절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">5</span>
-            <div class="verse-content">
-              <p class="krv-text">하나님의 눈에는 달이라도 명랑치 못하고 별도 깨끗지 못하거든</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 욥기 25장 5절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="locked-preview-fade">
-        <span class="locked-pill">🔒 나머지 3절(4~6절)은 앱에서 무료로 이어보기</span>
-      </div>
+    <section class="cta-card">
+      <h2>욥기 25장 나머지 1절의 쉬운 풀이도 바로 읽어보세요</h2>
+      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 욥기 25장 전체(6절)와 성경 66권의 쉬운 현대어 풀이를 <strong>무료·오프라인</strong>으로 보실 수 있습니다.</p>
+      <a href="/download/?src=read_job_25_mid" class="btn-primary">📱 넛지성경 앱에서 전체 쉬운 풀이 보기</a>
+    </section>
+
+    <div class="section-divider">
+      <h2>욥기 25장 6~6절 (개역한글 원문)</h2>
+      <span>쉬운 풀이는 앱에서 무료 제공</span>
     </div>
+    <section class="verse-list">
+      <article class="verse-card" id="v6">
+        <div class="verse-row">
+          <span class="verse-num">6</span>
+          <div class="verse-content">
+            <p class="krv-text">하물며 벌레인 사람, 구더기인 인생이랴</p>
+          </div>
+        </div>
+      </article>
+    </section>
 
     <section class="cta-card">
-      <h2>욥기 25장 나머지 3절을 앱에서 막힘없이 읽어보세요</h2>
-      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 욥기 25장 전체(6절)와 성경 66권의 개역한글 · 쉬운 현대어 풀이를 <strong>회원가입 없이 무료·오프라인</strong>으로 보실 수 있습니다.</p>
-      <a href="/download/?src=read_job_25_mid" class="btn-primary">📱 넛지성경 앱에서 전체 6절 이어보기</a>
+      <h2>매일 말씀 묵상과 통독, 넛지성경 앱으로 시작하세요</h2>
+      <p>개역한글 &amp; 넛지 AI 쉬운 성경 나란히 보기 · 0.01초 전권 검색 · 30일/100일/1년 맞춤 통독 플랜 · 큰글자 &amp; 다크모드 무료 지원</p>
+      <a href="/download/?src=read_job_25_bottom" class="btn-primary">넛지성경 무료 다운로드</a>
     </section>
 
     <nav class="chapter-nav" aria-label="성경 장 이동">
@@ -191,5 +275,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

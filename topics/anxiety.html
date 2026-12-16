@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -88,11 +129,14 @@
           <div class="verse-content">
             <p class="krv-text">아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">아무것도 염려하지 마십시오! 오직 모든 일에 감사하는 마음으로 기도와 간구를 올리며, 여러분이 필요로 하는 모든 것을 하나님께 솔직하게 아뢰십시오!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/philippians/4.html">📖 빌립보서 4장 6절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/philippians/4.html#v6">📖 빌립보서 4장 6절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라
+[쉬운 풀이] 아무것도 염려하지 마십시오! 오직 모든 일에 감사하는 마음으로 기도와 간구를 올리며, 여러분이 필요로 하는 모든 것을 하나님께 솔직하게 아뢰십시오!
+— 빌립보서 4장 6절 (넛지성경 https://hmkim829.github.io/read/philippians/4.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -103,11 +147,14 @@
           <div class="verse-content">
             <p class="krv-text">그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">그리하면 인간의 모든 지각과 헤아림을 뛰어넘는 하나님의 놀라운 참 평강이, 그리스도 예수 안에서 여러분의 마음과 생각을 안전하게 지켜 주실 것입니다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/philippians/4.html">📖 빌립보서 4장 7절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/philippians/4.html#v7">📖 빌립보서 4장 7절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라
+[쉬운 풀이] 그리하면 인간의 모든 지각과 헤아림을 뛰어넘는 하나님의 놀라운 참 평강이, 그리스도 예수 안에서 여러분의 마음과 생각을 안전하게 지켜 주실 것입니다!
+— 빌립보서 4장 7절 (넛지성경 https://hmkim829.github.io/read/philippians/4.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -118,86 +165,104 @@
           <div class="verse-content">
             <p class="krv-text">평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것 같지 아니하니라 너희는 마음에 근심도 말고 두려워하지도 말라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">&#x27;내가 너희에게 평안을 남겨주노니, 곧 나의 참된 평안을 너희에게 주노라! 내가 너희에게 주는 평안은 세상이 주는 헛되고 일시적인 평안과 전혀 다르니라. 너희는 마음에 조금도 근심하지 말고 두려워하지도 말라!&#x27;</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/john/14.html">📖 요한복음 14장 27절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/john/14.html#v27">📖 요한복음 14장 27절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것 같지 아니하니라 너희는 마음에 근심도 말고 두려워하지도 말라
+[쉬운 풀이] &#x27;내가 너희에게 평안을 남겨주노니, 곧 나의 참된 평안을 너희에게 주노라! 내가 너희에게 주는 평안은 세상이 주는 헛되고 일시적인 평안과 전혀 다르니라. 너희는 마음에 조금도 근심하지 말고 두려워하지도 말라!&#x27;
+— 요한복음 14장 27절 (넛지성경 https://hmkim829.github.io/read/john/14.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">4</span>
           <div class="verse-content">
             <p class="krv-text">두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_anxiety_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">두려워하지 마라, 내가 너와 항상 함께한다! 놀라지 마라, 나는 네 하나님이 됨이다! 내가 너를 굳세게 해줄 것이며 참으로 너를 도와줄 것이다. 참으로 나의 의로운 오른손으로 너를 굳게 붙들어 줄 것이다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/isaiah/41.html">📖 이사야 41장 10절</a>
+              <a class="verse-ref-link" href="/read/isaiah/41.html#v10">📖 이사야 41장 10절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라
+[쉬운 풀이] 두려워하지 마라, 내가 너와 항상 함께한다! 놀라지 마라, 나는 네 하나님이 됨이다! 내가 너를 굳세게 해줄 것이며 참으로 너를 도와줄 것이다. 참으로 나의 의로운 오른손으로 너를 굳게 붙들어 줄 것이다!
+— 이사야 41장 10절 (넛지성경 https://hmkim829.github.io/read/isaiah/41.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">5</span>
           <div class="verse-content">
             <p class="krv-text">너희 염려를 다 주께 맡겨 버리라 이는 저가 너희를 권고하심이니라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_anxiety_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">여러분의 모든 걱정과 염려를 온전히 주님께 다 맡겨 버리십시오! 주님께서 친히 여러분을 돌보아 주시기 때문입니다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/1peter/5.html">📖 베드로전서 5장 7절</a>
+              <a class="verse-ref-link" href="/read/1peter/5.html#v7">📖 베드로전서 5장 7절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="너희 염려를 다 주께 맡겨 버리라 이는 저가 너희를 권고하심이니라
+[쉬운 풀이] 여러분의 모든 걱정과 염려를 온전히 주님께 다 맡겨 버리십시오! 주님께서 친히 여러분을 돌보아 주시기 때문입니다.
+— 베드로전서 5장 7절 (넛지성경 https://hmkim829.github.io/read/1peter/5.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">6</span>
           <div class="verse-content">
             <p class="krv-text">하나님은 우리의 피난처시요 힘이시니 환난 중에 만날 큰 도움이시라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_anxiety_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">(고라 자손의 시, 지휘자를 따라 알라못 곡조에 맞춘 노래) 하나님은 우리의 안전한 피난처이시요 우리의 힘이시니, 환난의 때에 언제든지 만날 수 있는 참으로 큰 도움이십니다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/46.html">📖 시편 46편 1절</a>
+              <a class="verse-ref-link" href="/read/psalms/46.html#v1">📖 시편 46편 1절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="하나님은 우리의 피난처시요 힘이시니 환난 중에 만날 큰 도움이시라
+[쉬운 풀이] (고라 자손의 시, 지휘자를 따라 알라못 곡조에 맞춘 노래) 하나님은 우리의 안전한 피난처이시요 우리의 힘이시니, 환난의 때에 언제든지 만날 수 있는 참으로 큰 도움이십니다!
+— 시편 46편 1절 (넛지성경 https://hmkim829.github.io/read/psalms/46.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">7</span>
           <div class="verse-content">
             <p class="krv-text">그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일 염려할 것이요 한 날 괴로움은 그 날에 족하니라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_anxiety_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">그러므로 아직 오지도 않은 내일의 일 때문에 미리 사서 염려하지 마라! 내일의 염려는 내일 스스로가 감당할 것이요, 한 날의 괴로움은 오늘 그 하루치만으로도 충분하니라.&quot;</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/matthew/6.html">📖 마태복음 6장 34절</a>
+              <a class="verse-ref-link" href="/read/matthew/6.html#v34">📖 마태복음 6장 34절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일 염려할 것이요 한 날 괴로움은 그 날에 족하니라
+[쉬운 풀이] 그러므로 아직 오지도 않은 내일의 일 때문에 미리 사서 염려하지 마라! 내일의 염려는 내일 스스로가 감당할 것이요, 한 날의 괴로움은 오늘 그 하루치만으로도 충분하니라.&quot;
+— 마태복음 6장 34절 (넛지성경 https://hmkim829.github.io/read/matthew/6.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">8</span>
           <div class="verse-content">
             <p class="krv-text">여호와 그가 네 앞서 행하시며 너와 함께하사 너를 떠나지 아니하시며 버리지 아니하시리니 너는 두려워 말라 놀라지 말라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_anxiety_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">여호와께서 친히 너보다 앞서 가시며, 너와 항상 함께하셔서 너를 결코 떠나지 아니하시고 버리지 아니하실 것이다. 그러니 결코 두려워하지 말고 놀라지 마라!&quot;</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/deuteronomy/31.html">📖 신명기 31장 8절</a>
+              <a class="verse-ref-link" href="/read/deuteronomy/31.html#v8">📖 신명기 31장 8절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="여호와 그가 네 앞서 행하시며 너와 함께하사 너를 떠나지 아니하시며 버리지 아니하시리니 너는 두려워 말라 놀라지 말라
+[쉬운 풀이] 여호와께서 친히 너보다 앞서 가시며, 너와 항상 함께하셔서 너를 결코 떠나지 아니하시고 버리지 아니하실 것이다. 그러니 결코 두려워하지 말고 놀라지 마라!&quot;
+— 신명기 31장 8절 (넛지성경 https://hmkim829.github.io/read/deuteronomy/31.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -255,5 +320,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>요한계시록 4장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경</title>
-  <meta name="description" content="요한계시록 4장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 11절은 넛지성경 앱에서 무료 제공. &quot;이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게...&quot;">
+  <title>요한계시록 4장 개역한글 · 쉬운 현대어 풀이 | 넛지성경</title>
+  <meta name="description" content="요한계시록 4장 개역한글 전체(11절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게...&quot;">
   <link rel="canonical" href="https://hmkim829.github.io/read/revelation/4.html">
   <link rel="alternate" type="application/rss+xml" title="넛지성경 RSS" href="https://hmkim829.github.io/rss.xml">
   <meta property="og:site_name" content="넛지성경">
-  <meta property="og:title" content="요한계시록 4장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta property="og:description" content="요한계시록 4장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 11절은 넛지성경 앱에서 무료 제공. &quot;이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게...&quot;">
+  <meta property="og:title" content="요한계시록 4장 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta property="og:description" content="요한계시록 4장 개역한글 전체(11절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게...&quot;">
   <meta property="og:url" content="https://hmkim829.github.io/read/revelation/4.html">
   <meta property="og:image" content="https://hmkim829.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="요한계시록 4장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta name="twitter:description" content="요한계시록 4장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 11절은 넛지성경 앱에서 무료 제공. &quot;이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게...&quot;">
+  <meta name="twitter:title" content="요한계시록 4장 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta name="twitter:description" content="요한계시록 4장 개역한글 전체(11절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게...&quot;">
   <meta name="twitter:image" content="https://hmkim829.github.io/og-card.png">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -54,7 +95,7 @@
     });
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "성경 66권", "item": "https://hmkim829.github.io/read/"}, {"@type": "ListItem", "position": 3, "name": "요한계시록", "item": "https://hmkim829.github.io/read/revelation/"}, {"@type": "ListItem", "position": 4, "name": "요한계시록 4장", "item": "https://hmkim829.github.io/read/revelation/4.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "요한계시록 4장 개역한글 및 쉬운 현대어 풀이", "description": "요한계시록 4장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 11절은 넛지성경 앱에서 무료 제공. \"이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게...\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/revelation/4.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "요한계시록 4장 개역한글 및 쉬운 현대어 풀이", "description": "요한계시록 4장 개역한글 전체(11절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. \"이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게...\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/revelation/4.html"}</script>
 </head>
 <body>
   <nav class="site-nav">
@@ -77,9 +118,9 @@
     </div>
 
     <header class="page-header">
-      <div class="badge">신약성경 · 요한계시록 4장 · 총 11절 (앞 3절 맛보기)</div>
+      <div class="badge">신약성경 · 요한계시록 4장 · 총 11절</div>
       <h1 class="page-title">요한계시록 4장 개역한글 · 쉬운 현대어 풀이</h1>
-      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~3절 맛보기)를 비교해 보세요. 전체 본문과 쉬운 풀이는 앱에서 무료로 제공됩니다.</p>
+      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~5절 맛보기)를 나란히 비교하며 읽어보세요.</p>
     </header>
 
     <section class="verse-list">
@@ -89,8 +130,14 @@
           <div class="verse-content">
             <p class="krv-text">이 일 후에 내가 보니 하늘에 열린 문이 있는데 내가 들은바 처음에 내게 말하던 나팔소리 같은 그 음성이 가로되 이리로 올라오라 이 후에 마땅히 될 일을 내가 네게 보이리라 하시더라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게 말씀하셨습니다. &#x27;이리로 올라오너라! 이 일 후에 반드시 일어날 일들을 내가 네게 똑똑히 보여주리라!&#x27;</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="이 일 후에 내가 보니 하늘에 열린 문이 있는데 내가 들은바 처음에 내게 말하던 나팔소리 같은 그 음성이 가로되 이리로 올라오라 이 후에 마땅히 될 일을 내가 네게 보이리라 하시더라
+[쉬운 풀이] 이 일 후에 내가 바라보니, 하늘에 문이 활짝 열려 있었습니다! 그리고 처음에 나팔 소리처럼 내게 들려왔던 바로 그 장엄한 음성이 다시 내게 말씀하셨습니다. &#x27;이리로 올라오너라! 이 일 후에 반드시 일어날 일들을 내가 네게 똑똑히 보여주리라!&#x27;
+— 요한계시록 4장 1절 (넛지성경 https://hmkim829.github.io/read/revelation/4.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -101,8 +148,14 @@
           <div class="verse-content">
             <p class="krv-text">내가 곧 성령에 감동하였더니 보라 하늘에 보좌를 베풀었고 그 보좌 위에 앉으신 이가 있는데</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">그 순간 나는 즉시 성령에 깊이 감동하였습니다. 보십시오! 하늘에 찬란한 보좌가 높이 베풀어져 있었고, 그 보좌 위에 한 분이 영광스럽게 앉아 계셨습니다!</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="내가 곧 성령에 감동하였더니 보라 하늘에 보좌를 베풀었고 그 보좌 위에 앉으신 이가 있는데
+[쉬운 풀이] 그 순간 나는 즉시 성령에 깊이 감동하였습니다. 보십시오! 하늘에 찬란한 보좌가 높이 베풀어져 있었고, 그 보좌 위에 한 분이 영광스럽게 앉아 계셨습니다!
+— 요한계시록 4장 2절 (넛지성경 https://hmkim829.github.io/read/revelation/4.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -113,50 +166,121 @@
           <div class="verse-content">
             <p class="krv-text">앉으신 이의 모양이 벽옥과 홍보석 같고 또 무지개가 있어 보좌에 둘렸는데 그 모양이 녹보석 같더라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">보좌에 앉으신 분의 광채는 푸른 벽옥과 붉은 홍보석처럼 눈부시게 빛났으며, 에메랄드(녹보석) 빛깔의 찬란한 무지개가 보좌를 둥글게 감싸고 있었습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="앉으신 이의 모양이 벽옥과 홍보석 같고 또 무지개가 있어 보좌에 둘렸는데 그 모양이 녹보석 같더라
+[쉬운 풀이] 보좌에 앉으신 분의 광채는 푸른 벽옥과 붉은 홍보석처럼 눈부시게 빛났으며, 에메랄드(녹보석) 빛깔의 찬란한 무지개가 보좌를 둥글게 감싸고 있었습니다.
+— 요한계시록 4장 3절 (넛지성경 https://hmkim829.github.io/read/revelation/4.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v4">
+        <div class="verse-row">
+          <span class="verse-num">4</span>
+          <div class="verse-content">
+            <p class="krv-text">또 보좌에 둘려 이십 사 보좌들이 있고 그 보좌들 위에 이십 사 장로들이 흰 옷을 입고 머리에 금 면류관을 쓰고 앉았더라</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">또한 그 중앙 보좌를 둘러싸고 스물네(24) 개의 다른 보좌들이 놓여 있었는데, 그 보좌들 위에는 스물네 명의 장로들이 눈부신 흰 옷을 입고 머리에는 찬란한 순금 면류관을 쓰고 앉아 있었습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="또 보좌에 둘려 이십 사 보좌들이 있고 그 보좌들 위에 이십 사 장로들이 흰 옷을 입고 머리에 금 면류관을 쓰고 앉았더라
+[쉬운 풀이] 또한 그 중앙 보좌를 둘러싸고 스물네(24) 개의 다른 보좌들이 놓여 있었는데, 그 보좌들 위에는 스물네 명의 장로들이 눈부신 흰 옷을 입고 머리에는 찬란한 순금 면류관을 쓰고 앉아 있었습니다.
+— 요한계시록 4장 4절 (넛지성경 https://hmkim829.github.io/read/revelation/4.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v5">
+        <div class="verse-row">
+          <span class="verse-num">5</span>
+          <div class="verse-content">
+            <p class="krv-text">보좌로부터 번개와 음성과 뇌성이 나고 보좌 앞에 일곱 등불 켠것이 있으니 이는 하나님의 일곱 영이라</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">그 보좌로부터 맹렬한 번개와 우레와 웅장한 천둥소리가 뿜어져 나왔고, 보좌 앞에는 일곱 개의 횃불이 활활 타오르고 있었으니, 이것은 하나님의 일곱 영이었습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="보좌로부터 번개와 음성과 뇌성이 나고 보좌 앞에 일곱 등불 켠것이 있으니 이는 하나님의 일곱 영이라
+[쉬운 풀이] 그 보좌로부터 맹렬한 번개와 우레와 웅장한 천둥소리가 뿜어져 나왔고, 보좌 앞에는 일곱 개의 횃불이 활활 타오르고 있었으니, 이것은 하나님의 일곱 영이었습니다.
+— 요한계시록 4장 5절 (넛지성경 https://hmkim829.github.io/read/revelation/4.html)">📋 복사</button>
             </div>
           </div>
         </div>
       </article>
     </section>
 
-    <div class="locked-preview-wrap">
-      <div class="locked-preview-list">
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">4</span>
-            <div class="verse-content">
-              <p class="krv-text">또 보좌에 둘려 이십 사 보좌들이 있고 그 보좌들 위에 이십 사 …</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 요한계시록 4장 4절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">5</span>
-            <div class="verse-content">
-              <p class="krv-text">보좌로부터 번개와 음성과 뇌성이 나고 보좌 앞에 일곱 등불 켠것이…</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 요한계시록 4장 5절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="locked-preview-fade">
-        <span class="locked-pill">🔒 나머지 8절(4~11절)은 앱에서 무료로 이어보기</span>
-      </div>
+    <section class="cta-card">
+      <h2>요한계시록 4장 나머지 6절의 쉬운 풀이도 바로 읽어보세요</h2>
+      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 요한계시록 4장 전체(11절)와 성경 66권의 쉬운 현대어 풀이를 <strong>무료·오프라인</strong>으로 보실 수 있습니다.</p>
+      <a href="/download/?src=read_revelation_4_mid" class="btn-primary">📱 넛지성경 앱에서 전체 쉬운 풀이 보기</a>
+    </section>
+
+    <div class="section-divider">
+      <h2>요한계시록 4장 6~11절 (개역한글 원문)</h2>
+      <span>쉬운 풀이는 앱에서 무료 제공</span>
     </div>
+    <section class="verse-list">
+      <article class="verse-card" id="v6">
+        <div class="verse-row">
+          <span class="verse-num">6</span>
+          <div class="verse-content">
+            <p class="krv-text">보좌 앞에 수정과 같은 유리 바다가 있고 보좌 가운데와 보좌 주위에 네 생물이 있는데 앞뒤에 눈이 가득하더라</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v7">
+        <div class="verse-row">
+          <span class="verse-num">7</span>
+          <div class="verse-content">
+            <p class="krv-text">그 첫째 생물은 사자 같고 그 둘째 생물은 송아지 같고 그 세째 생물은 얼굴이 사람 같고 그 네째 생물은 날아가는 독수리 같은데</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v8">
+        <div class="verse-row">
+          <span class="verse-num">8</span>
+          <div class="verse-content">
+            <p class="krv-text">네 생물이 각각 여섯 날개가 있고 그 안과 주위에 눈이 가득하더라 그들이 밤낮 쉬지 않고 이르기를 거룩하다 거룩하다 거룩하다 주 하나님 곧 전능하신이여 전에도 계셨고 이제도 계시고 장차 오실 자라 하고</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v9">
+        <div class="verse-row">
+          <span class="verse-num">9</span>
+          <div class="verse-content">
+            <p class="krv-text">그 생물들이 영광과 존귀와 감사를 보좌에 앉으사 세세토록 사시는 이에게 돌릴 때에</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v10">
+        <div class="verse-row">
+          <span class="verse-num">10</span>
+          <div class="verse-content">
+            <p class="krv-text">이십 사 장로들이 보좌에 앉으신 이 앞에 엎드려 세세토록 사시는 이에게 경배하고 자기의 면류관을 보좌 앞에 던지며 가로되</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v11">
+        <div class="verse-row">
+          <span class="verse-num">11</span>
+          <div class="verse-content">
+            <p class="krv-text">우리 주 하나님이여 영광과 존귀와 능력을 받으시는 것이 합당하오니 주께서 만물을 지으신지라 만물이 주의 뜻대로 있었고 또 지으심을 받았나이다 하더라</p>
+          </div>
+        </div>
+      </article>
+    </section>
 
     <section class="cta-card">
-      <h2>요한계시록 4장 나머지 8절을 앱에서 막힘없이 읽어보세요</h2>
-      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 요한계시록 4장 전체(11절)와 성경 66권의 개역한글 · 쉬운 현대어 풀이를 <strong>회원가입 없이 무료·오프라인</strong>으로 보실 수 있습니다.</p>
-      <a href="/download/?src=read_revelation_4_mid" class="btn-primary">📱 넛지성경 앱에서 전체 11절 이어보기</a>
+      <h2>매일 말씀 묵상과 통독, 넛지성경 앱으로 시작하세요</h2>
+      <p>개역한글 &amp; 넛지 AI 쉬운 성경 나란히 보기 · 0.01초 전권 검색 · 30일/100일/1년 맞춤 통독 플랜 · 큰글자 &amp; 다크모드 무료 지원</p>
+      <a href="/download/?src=read_revelation_4_bottom" class="btn-primary">넛지성경 무료 다운로드</a>
     </section>
 
     <nav class="chapter-nav" aria-label="성경 장 이동">
@@ -191,5 +315,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

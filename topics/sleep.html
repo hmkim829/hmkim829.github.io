@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -88,11 +129,14 @@
           <div class="verse-content">
             <p class="krv-text">내가 평안히 눕고 자기도 하리니 나를 안전히 거하게 하시는 이는 오직 여호와시니이다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">내가 평안히 눕고 단잠을 자기도 하리니, 나를 안전하고 평안하게 살게 하시는 분은 오직 여호와뿐이십니다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/4.html">📖 시편 4편 8절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/psalms/4.html#v8">📖 시편 4편 8절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="내가 평안히 눕고 자기도 하리니 나를 안전히 거하게 하시는 이는 오직 여호와시니이다
+[쉬운 풀이] 내가 평안히 눕고 단잠을 자기도 하리니, 나를 안전하고 평안하게 살게 하시는 분은 오직 여호와뿐이십니다.
+— 시편 4편 8절 (넛지성경 https://hmkim829.github.io/read/psalms/4.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -103,11 +147,14 @@
           <div class="verse-content">
             <p class="krv-text">너희가 일찌기 일어나고 늦게 누우며 수고의 떡을 먹음이 헛되도다 그러므로 여호와께서 그 사랑하시는 자에게는 잠을 주시는도다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">너희가 아침 일찍 일어나고 밤늦게 잠자리에 들며 땀 흘려 수고의 빵을 먹을지라도 다 헛되니, 그러므로 여호와께서는 그분이 지극히 사랑하시는 자에게 평안한 단잠을 선물로 주시는도다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/127.html">📖 시편 127편 2절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/psalms/127.html#v2">📖 시편 127편 2절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="너희가 일찌기 일어나고 늦게 누우며 수고의 떡을 먹음이 헛되도다 그러므로 여호와께서 그 사랑하시는 자에게는 잠을 주시는도다
+[쉬운 풀이] 너희가 아침 일찍 일어나고 밤늦게 잠자리에 들며 땀 흘려 수고의 빵을 먹을지라도 다 헛되니, 그러므로 여호와께서는 그분이 지극히 사랑하시는 자에게 평안한 단잠을 선물로 주시는도다.
+— 시편 127편 2절 (넛지성경 https://hmkim829.github.io/read/psalms/127.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -118,86 +165,104 @@
           <div class="verse-content">
             <p class="krv-text">지존자의 은밀한 곳에 거하는 자는 전능하신 자의 그늘 아래 거하리로다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">지극히 높으신 분의 은밀한 품에 머무는 자는, 전능하신 하나님의 포근한 그늘 아래 영원히 거하리로다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/91.html">📖 시편 91편 1절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/psalms/91.html#v1">📖 시편 91편 1절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="지존자의 은밀한 곳에 거하는 자는 전능하신 자의 그늘 아래 거하리로다
+[쉬운 풀이] 지극히 높으신 분의 은밀한 품에 머무는 자는, 전능하신 하나님의 포근한 그늘 아래 영원히 거하리로다.
+— 시편 91편 1절 (넛지성경 https://hmkim829.github.io/read/psalms/91.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">4</span>
           <div class="verse-content">
             <p class="krv-text">내가 여호와를 가리켜 말하기를 저는 나의 피난처요 나의 요새요 나의 의뢰하는 하나님이라 하리니</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_sleep_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">내가 여호와를 향하여 고백하기를 &#x27;주님은 나의 안전한 피난처이시요 나의 견고한 요새이시며, 내가 온전히 신뢰하는 나의 하나님이십니다!&#x27; 하리라.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/91.html">📖 시편 91편 2절</a>
+              <a class="verse-ref-link" href="/read/psalms/91.html#v2">📖 시편 91편 2절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="내가 여호와를 가리켜 말하기를 저는 나의 피난처요 나의 요새요 나의 의뢰하는 하나님이라 하리니
+[쉬운 풀이] 내가 여호와를 향하여 고백하기를 &#x27;주님은 나의 안전한 피난처이시요 나의 견고한 요새이시며, 내가 온전히 신뢰하는 나의 하나님이십니다!&#x27; 하리라.
+— 시편 91편 2절 (넛지성경 https://hmkim829.github.io/read/psalms/91.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">5</span>
           <div class="verse-content">
             <p class="krv-text">여호와께서 너를 지켜 모든 환난을 면케 하시며 또 네 영혼을 지키시리로다</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_sleep_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">여호와께서 너를 지켜 모든 온갖 환난을 벗어나게 하시며, 참으로 네 소중한 영혼과 생명을 안전하게 지켜 주실 것이다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/121.html">📖 시편 121편 7절</a>
+              <a class="verse-ref-link" href="/read/psalms/121.html#v7">📖 시편 121편 7절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="여호와께서 너를 지켜 모든 환난을 면케 하시며 또 네 영혼을 지키시리로다
+[쉬운 풀이] 여호와께서 너를 지켜 모든 온갖 환난을 벗어나게 하시며, 참으로 네 소중한 영혼과 생명을 안전하게 지켜 주실 것이다.
+— 시편 121편 7절 (넛지성경 https://hmkim829.github.io/read/psalms/121.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">6</span>
           <div class="verse-content">
             <p class="krv-text">여호와께서 너의 출입을 지금부터 영원까지 지키시리로다</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_sleep_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">여호와께서 네가 나가고 들어오는 모든 삶의 출입을, 지금부터 영원무궁토록 안전하게 지켜 주실 것이다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/121.html">📖 시편 121편 8절</a>
+              <a class="verse-ref-link" href="/read/psalms/121.html#v8">📖 시편 121편 8절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="여호와께서 너의 출입을 지금부터 영원까지 지키시리로다
+[쉬운 풀이] 여호와께서 네가 나가고 들어오는 모든 삶의 출입을, 지금부터 영원무궁토록 안전하게 지켜 주실 것이다.
+— 시편 121편 8절 (넛지성경 https://hmkim829.github.io/read/psalms/121.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">7</span>
           <div class="verse-content">
             <p class="krv-text">수고하고 무거운 짐진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_sleep_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">&#x27;수고하고 무거운 짐을 진 자들아, 다 내게로 오라! 내가 너희를 참으로 편히 쉬게 하리라!&#x27;</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/matthew/11.html">📖 마태복음 11장 28절</a>
+              <a class="verse-ref-link" href="/read/matthew/11.html#v28">📖 마태복음 11장 28절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="수고하고 무거운 짐진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라
+[쉬운 풀이] &#x27;수고하고 무거운 짐을 진 자들아, 다 내게로 오라! 내가 너희를 참으로 편히 쉬게 하리라!&#x27;
+— 마태복음 11장 28절 (넛지성경 https://hmkim829.github.io/read/matthew/11.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">8</span>
           <div class="verse-content">
             <p class="krv-text">평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것 같지 아니하니라 너희는 마음에 근심도 말고 두려워하지도 말라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_sleep_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">&#x27;내가 너희에게 평안을 남겨주노니, 곧 나의 참된 평안을 너희에게 주노라! 내가 너희에게 주는 평안은 세상이 주는 헛되고 일시적인 평안과 전혀 다르니라. 너희는 마음에 조금도 근심하지 말고 두려워하지도 말라!&#x27;</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/john/14.html">📖 요한복음 14장 27절</a>
+              <a class="verse-ref-link" href="/read/john/14.html#v27">📖 요한복음 14장 27절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것 같지 아니하니라 너희는 마음에 근심도 말고 두려워하지도 말라
+[쉬운 풀이] &#x27;내가 너희에게 평안을 남겨주노니, 곧 나의 참된 평안을 너희에게 주노라! 내가 너희에게 주는 평안은 세상이 주는 헛되고 일시적인 평안과 전혀 다르니라. 너희는 마음에 조금도 근심하지 말고 두려워하지도 말라!&#x27;
+— 요한복음 14장 27절 (넛지성경 https://hmkim829.github.io/read/john/14.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -255,5 +320,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>시편 58편 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경</title>
-  <meta name="description" content="시편 58편 (시편 58장) 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 11절은 넛지성경 앱에서 무료 제공. &quot;권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?&quot;">
+  <title>시편 58편 개역한글 · 쉬운 현대어 풀이 | 넛지성경</title>
+  <meta name="description" content="시편 58편 (시편 58장) 개역한글 전체(11절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?&quot;">
   <link rel="canonical" href="https://hmkim829.github.io/read/psalms/58.html">
   <link rel="alternate" type="application/rss+xml" title="넛지성경 RSS" href="https://hmkim829.github.io/rss.xml">
   <meta property="og:site_name" content="넛지성경">
-  <meta property="og:title" content="시편 58편 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta property="og:description" content="시편 58편 (시편 58장) 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 11절은 넛지성경 앱에서 무료 제공. &quot;권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?&quot;">
+  <meta property="og:title" content="시편 58편 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta property="og:description" content="시편 58편 (시편 58장) 개역한글 전체(11절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?&quot;">
   <meta property="og:url" content="https://hmkim829.github.io/read/psalms/58.html">
   <meta property="og:image" content="https://hmkim829.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="시편 58편 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta name="twitter:description" content="시편 58편 (시편 58장) 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 11절은 넛지성경 앱에서 무료 제공. &quot;권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?&quot;">
+  <meta name="twitter:title" content="시편 58편 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta name="twitter:description" content="시편 58편 (시편 58장) 개역한글 전체(11절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?&quot;">
   <meta name="twitter:image" content="https://hmkim829.github.io/og-card.png">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -54,7 +95,7 @@
     });
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "성경 66권", "item": "https://hmkim829.github.io/read/"}, {"@type": "ListItem", "position": 3, "name": "시편", "item": "https://hmkim829.github.io/read/psalms/"}, {"@type": "ListItem", "position": 4, "name": "시편 58편", "item": "https://hmkim829.github.io/read/psalms/58.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "시편 58편 개역한글 및 쉬운 현대어 풀이", "description": "시편 58편 (시편 58장) 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 11절은 넛지성경 앱에서 무료 제공. \"권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/psalms/58.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "시편 58편 개역한글 및 쉬운 현대어 풀이", "description": "시편 58편 (시편 58장) 개역한글 전체(11절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. \"권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/psalms/58.html"}</script>
 </head>
 <body>
   <nav class="site-nav">
@@ -77,9 +118,9 @@
     </div>
 
     <header class="page-header">
-      <div class="badge">구약성경 · 시편 58편 · 총 11절 (앞 3절 맛보기)</div>
+      <div class="badge">구약성경 · 시편 58편 · 총 11절</div>
       <h1 class="page-title">시편 58편 개역한글 · 쉬운 현대어 풀이</h1>
-      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~3절 맛보기)를 비교해 보세요. 전체 본문과 쉬운 풀이는 앱에서 무료로 제공됩니다.</p>
+      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~5절 맛보기)를 나란히 비교하며 읽어보세요.</p>
     </header>
 
     <section class="verse-list">
@@ -89,8 +130,14 @@
           <div class="verse-content">
             <p class="krv-text">인자들아 너희가 당연히 공의를 말하겠거늘 어찌 잠잠하느뇨 너희가 정직히 판단하느뇨</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="인자들아 너희가 당연히 공의를 말하겠거늘 어찌 잠잠하느뇨 너희가 정직히 판단하느뇨
+[쉬운 풀이] 권력을 잡은 통치자들아, 너희가 정말 정의를 말하고 있느냐? 사람들 사이에서 너희가 정직하고 공평하게 판결을 내리고 있느냐?
+— 시편 58편 1절 (넛지성경 https://hmkim829.github.io/read/psalms/58.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -101,8 +148,14 @@
           <div class="verse-content">
             <p class="krv-text">오히려 너희가 중심에 악을 행하며 땅에서 너희 손의 강포를 달아주는도다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">아니다! 너희는 마음속으로 악을 꾸미고, 이 땅 위에서 너희 손으로 폭력과 불의를 서슴없이 달아주고 있구나.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="오히려 너희가 중심에 악을 행하며 땅에서 너희 손의 강포를 달아주는도다
+[쉬운 풀이] 아니다! 너희는 마음속으로 악을 꾸미고, 이 땅 위에서 너희 손으로 폭력과 불의를 서슴없이 달아주고 있구나.
+— 시편 58편 2절 (넛지성경 https://hmkim829.github.io/read/psalms/58.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -113,50 +166,121 @@
           <div class="verse-content">
             <p class="krv-text">악인은 모태에서부터 멀어졌음이여 나면서부터 곁길로 나아가 거짓을 말하는도다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">악인들은 태어날 때부터 하나님을 멀리하고, 모태에서 나올 때부터 빗나가 거짓만을 말하는구나.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="악인은 모태에서부터 멀어졌음이여 나면서부터 곁길로 나아가 거짓을 말하는도다
+[쉬운 풀이] 악인들은 태어날 때부터 하나님을 멀리하고, 모태에서 나올 때부터 빗나가 거짓만을 말하는구나.
+— 시편 58편 3절 (넛지성경 https://hmkim829.github.io/read/psalms/58.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v4">
+        <div class="verse-row">
+          <span class="verse-num">4</span>
+          <div class="verse-content">
+            <p class="krv-text">저희의 독은 뱀의 독 같으며 저희는 귀를 막은 귀머거리 독사 같으니</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">그들의 독은 무서운 뱀의 독 같으며, 귀를 꽉 틀어막은 귀머거리 독사와도 같구나.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="저희의 독은 뱀의 독 같으며 저희는 귀를 막은 귀머거리 독사 같으니
+[쉬운 풀이] 그들의 독은 무서운 뱀의 독 같으며, 귀를 꽉 틀어막은 귀머거리 독사와도 같구나.
+— 시편 58편 4절 (넛지성경 https://hmkim829.github.io/read/psalms/58.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v5">
+        <div class="verse-row">
+          <span class="verse-num">5</span>
+          <div class="verse-content">
+            <p class="krv-text">곧 술사가 아무리 공교한 방술을 행할찌라도 그 소리를 듣지 아니하는 독사로다</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">어떤 뛰어난 마술사가 능숙하게 부리는 요술 소리에도 전혀 귀를 기울이지 않는 독사로다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="곧 술사가 아무리 공교한 방술을 행할찌라도 그 소리를 듣지 아니하는 독사로다
+[쉬운 풀이] 어떤 뛰어난 마술사가 능숙하게 부리는 요술 소리에도 전혀 귀를 기울이지 않는 독사로다.
+— 시편 58편 5절 (넛지성경 https://hmkim829.github.io/read/psalms/58.html)">📋 복사</button>
             </div>
           </div>
         </div>
       </article>
     </section>
 
-    <div class="locked-preview-wrap">
-      <div class="locked-preview-list">
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">4</span>
-            <div class="verse-content">
-              <p class="krv-text">저희의 독은 뱀의 독 같으며 저희는 귀를 막은 귀머거리 독사 같으…</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 시편 58편 4절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">5</span>
-            <div class="verse-content">
-              <p class="krv-text">곧 술사가 아무리 공교한 방술을 행할찌라도 그 소리를 듣지 아니하…</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 시편 58편 5절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="locked-preview-fade">
-        <span class="locked-pill">🔒 나머지 8절(4~11절)은 앱에서 무료로 이어보기</span>
-      </div>
+    <section class="cta-card">
+      <h2>시편 58편 나머지 6절의 쉬운 풀이도 바로 읽어보세요</h2>
+      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 시편 58편 전체(11절)와 성경 66권의 쉬운 현대어 풀이를 <strong>무료·오프라인</strong>으로 보실 수 있습니다.</p>
+      <a href="/download/?src=read_psalms_58_mid" class="btn-primary">📱 넛지성경 앱에서 전체 쉬운 풀이 보기</a>
+    </section>
+
+    <div class="section-divider">
+      <h2>시편 58편 6~11절 (개역한글 원문)</h2>
+      <span>쉬운 풀이는 앱에서 무료 제공</span>
     </div>
+    <section class="verse-list">
+      <article class="verse-card" id="v6">
+        <div class="verse-row">
+          <span class="verse-num">6</span>
+          <div class="verse-content">
+            <p class="krv-text">하나님이여 저희 입에서 이를 꺾으소서 여호와여 젊은 사자의 어금니를 꺾어 내시며</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v7">
+        <div class="verse-row">
+          <span class="verse-num">7</span>
+          <div class="verse-content">
+            <p class="krv-text">저희로 급히 흐르는 물 같이 사라지게 하시며 겨누는 살이 꺾임 같게 하시며</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v8">
+        <div class="verse-row">
+          <span class="verse-num">8</span>
+          <div class="verse-content">
+            <p class="krv-text">소멸하여 가는 달팽이 같게 하시며 만기되지 못하여 출생한 자가 일광을 보지 못함 같게 하소서</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v9">
+        <div class="verse-row">
+          <span class="verse-num">9</span>
+          <div class="verse-content">
+            <p class="krv-text">가시나무 불이 가마를 더웁게 하기 전에 저가 생 것과 불붙는 것을 회리바람으로 제하여 버리시리로다</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v10">
+        <div class="verse-row">
+          <span class="verse-num">10</span>
+          <div class="verse-content">
+            <p class="krv-text">의인은 악인의 보복 당함을 보고 기뻐함이여 그 발을 악인의 피에 씻으리로다</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v11">
+        <div class="verse-row">
+          <span class="verse-num">11</span>
+          <div class="verse-content">
+            <p class="krv-text">때에 사람의 말이 진실로 의인에게 갚음이 있고 진실로 땅에서 판단하시는 하나님이 계시다 하리로다</p>
+          </div>
+        </div>
+      </article>
+    </section>
 
     <section class="cta-card">
-      <h2>시편 58편 나머지 8절을 앱에서 막힘없이 읽어보세요</h2>
-      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 시편 58편 전체(11절)와 성경 66권의 개역한글 · 쉬운 현대어 풀이를 <strong>회원가입 없이 무료·오프라인</strong>으로 보실 수 있습니다.</p>
-      <a href="/download/?src=read_psalms_58_mid" class="btn-primary">📱 넛지성경 앱에서 전체 11절 이어보기</a>
+      <h2>매일 말씀 묵상과 통독, 넛지성경 앱으로 시작하세요</h2>
+      <p>개역한글 &amp; 넛지 AI 쉬운 성경 나란히 보기 · 0.01초 전권 검색 · 30일/100일/1년 맞춤 통독 플랜 · 큰글자 &amp; 다크모드 무료 지원</p>
+      <a href="/download/?src=read_psalms_58_bottom" class="btn-primary">넛지성경 무료 다운로드</a>
     </section>
 
     <nav class="chapter-nav" aria-label="성경 장 이동">
@@ -191,5 +315,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

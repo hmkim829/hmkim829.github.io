@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -88,11 +129,14 @@
           <div class="verse-content">
             <p class="krv-text">그가 찔림은 우리의 허물을 인함이요 그가 상함은 우리의 죄악을 인함이라 그가 징계를 받음으로 우리가 평화를 누리고 그가 채찍에 맞음으로 우리가 나음을 입었도다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">그러나 그가 날카로운 창에 찔린 것은 바로 우리의 추악한 허물 때문이었고, 그가 온몸이 으스러지도록 상한 것은 바로 우리의 가증한 죄악 때문이었다! 그가 대신 징계를 받음으로써 우리가 하나님과 참된 평화를 누리게 되었고, 그가 모진 채찍에 온몸이 찢김으로써 우리가 온전한 치유와 나음을 입었도다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/isaiah/53.html">📖 이사야 53장 5절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/isaiah/53.html#v5">📖 이사야 53장 5절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="그가 찔림은 우리의 허물을 인함이요 그가 상함은 우리의 죄악을 인함이라 그가 징계를 받음으로 우리가 평화를 누리고 그가 채찍에 맞음으로 우리가 나음을 입었도다
+[쉬운 풀이] 그러나 그가 날카로운 창에 찔린 것은 바로 우리의 추악한 허물 때문이었고, 그가 온몸이 으스러지도록 상한 것은 바로 우리의 가증한 죄악 때문이었다! 그가 대신 징계를 받음으로써 우리가 하나님과 참된 평화를 누리게 되었고, 그가 모진 채찍에 온몸이 찢김으로써 우리가 온전한 치유와 나음을 입었도다!
+— 이사야 53장 5절 (넛지성경 https://hmkim829.github.io/read/isaiah/53.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -103,11 +147,14 @@
           <div class="verse-content">
             <p class="krv-text">가라사대 너희가 너희 하나님 나 여호와의 말을 청종하고 나의 보기에 의를 행하며 내 계명에 귀를 기울이며 내 모든 규례를 지키면 내가 애굽 사람에게 내린 모든 질병의 하나도 너희에게 내리지 아니하리니 나는 너희를 치료하는 여호와임이니라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">주께서 말씀하셨습니다. &#x27;너희가 너희 하나님 나 여호와의 음성을 성실히 청종하고, 내가 보기에 정직하고 의로운 일을 행하며, 내 계명에 귀를 기울이고 내 모든 규례를 온전히 지키면, 내가 이집트 사람들에게 내렸던 그 어떤 무서운 질병도 너희에게는 단 하나도 내리지 아니하리라! 나는 너희의 모든 질병을 고쳐 치료하는 &quot;여호와 라파(치료자 여호와)&quot;임이니라!&#x27;</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/exodus/15.html">📖 출애굽기 15장 26절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/exodus/15.html#v26">📖 출애굽기 15장 26절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="가라사대 너희가 너희 하나님 나 여호와의 말을 청종하고 나의 보기에 의를 행하며 내 계명에 귀를 기울이며 내 모든 규례를 지키면 내가 애굽 사람에게 내린 모든 질병의 하나도 너희에게 내리지 아니하리니 나는 너희를 치료하는 여호와임이니라
+[쉬운 풀이] 주께서 말씀하셨습니다. &#x27;너희가 너희 하나님 나 여호와의 음성을 성실히 청종하고, 내가 보기에 정직하고 의로운 일을 행하며, 내 계명에 귀를 기울이고 내 모든 규례를 온전히 지키면, 내가 이집트 사람들에게 내렸던 그 어떤 무서운 질병도 너희에게는 단 하나도 내리지 아니하리라! 나는 너희의 모든 질병을 고쳐 치료하는 &quot;여호와 라파(치료자 여호와)&quot;임이니라!&#x27;
+— 출애굽기 15장 26절 (넛지성경 https://hmkim829.github.io/read/exodus/15.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -118,86 +165,104 @@
           <div class="verse-content">
             <p class="krv-text">저가 네 모든 죄악을 사하시며 네 모든 병을 고치시며</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">주께서는 너의 모든 죄악을 깨끗이 용서해 주시고, 너의 온갖 질병을 깨끗하게 고쳐 주시며,</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/103.html">📖 시편 103편 3절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/psalms/103.html#v3">📖 시편 103편 3절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="저가 네 모든 죄악을 사하시며 네 모든 병을 고치시며
+[쉬운 풀이] 주께서는 너의 모든 죄악을 깨끗이 용서해 주시고, 너의 온갖 질병을 깨끗하게 고쳐 주시며,
+— 시편 103편 3절 (넛지성경 https://hmkim829.github.io/read/psalms/103.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">4</span>
           <div class="verse-content">
             <p class="krv-text">사랑하는 자여 네 영혼이 잘 됨같이 네가 범사에 잘 되고 강건하기를 내가 간구하노라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_healing_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">사랑하는 자여, 네 영혼이 잘됨과 같이 네가 하는 모든 일이 다 잘되고, 몸도 건강하기를 내가 간절히 기도합니다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/3john/1.html">📖 요한3서 1장 2절</a>
+              <a class="verse-ref-link" href="/read/3john/1.html#v2">📖 요한3서 1장 2절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="사랑하는 자여 네 영혼이 잘 됨같이 네가 범사에 잘 되고 강건하기를 내가 간구하노라
+[쉬운 풀이] 사랑하는 자여, 네 영혼이 잘됨과 같이 네가 하는 모든 일이 다 잘되고, 몸도 건강하기를 내가 간절히 기도합니다.
+— 요한3서 1장 2절 (넛지성경 https://hmkim829.github.io/read/3john/1.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">5</span>
           <div class="verse-content">
             <p class="krv-text">피곤한 자에게는 능력을 주시며 무능한 자에게는 힘을 더하시나니</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_healing_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">그분은 지치고 피곤한 자에게 강력한 힘을 주시며, 기운이 다하여 쓰러진 자에게 새로운 활력을 넘치도록 더해 주신다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/isaiah/40.html">📖 이사야 40장 29절</a>
+              <a class="verse-ref-link" href="/read/isaiah/40.html#v29">📖 이사야 40장 29절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="피곤한 자에게는 능력을 주시며 무능한 자에게는 힘을 더하시나니
+[쉬운 풀이] 그분은 지치고 피곤한 자에게 강력한 힘을 주시며, 기운이 다하여 쓰러진 자에게 새로운 활력을 넘치도록 더해 주신다.
+— 이사야 40장 29절 (넛지성경 https://hmkim829.github.io/read/isaiah/40.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">6</span>
           <div class="verse-content">
             <p class="krv-text">너는 내게 부르짖으라 내가 네게 응답하겠고 네가 알지 못하는 크고 비밀한 일을 네게 보이리라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_healing_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">&#x27;너는 내게 부르짖으라! 내가 네게 응답하겠고, 네가 알지 못하는 크고 은밀한 놀라운 일들을 네게 보여 주겠다.&#x27;</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/jeremiah/33.html">📖 예레미야 33장 3절</a>
+              <a class="verse-ref-link" href="/read/jeremiah/33.html#v3">📖 예레미야 33장 3절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="너는 내게 부르짖으라 내가 네게 응답하겠고 네가 알지 못하는 크고 비밀한 일을 네게 보이리라
+[쉬운 풀이] &#x27;너는 내게 부르짖으라! 내가 네게 응답하겠고, 네가 알지 못하는 크고 은밀한 놀라운 일들을 네게 보여 주겠다.&#x27;
+— 예레미야 33장 3절 (넛지성경 https://hmkim829.github.io/read/jeremiah/33.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">7</span>
           <div class="verse-content">
             <p class="krv-text">너희가 노년에 이르기까지 내가 그리하겠고 백발이 되기까지 내가 너희를 품을 것이라 내가 지었은즉 안을 것이요 품을 것이요 구하여 내리라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_healing_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">너희가 늙어 백발이 될 때까지도 나는 여전히 동일하게 너희를 품을 것이요, 너희 머리카락이 하얗게 샐 때까지도 내가 너희를 등에 업어 돌볼 것이다! 내가 너희를 손수 지었으니 내가 너희를 품에 안을 것이요, 내가 너희를 업어 지켜주며 위험에서 건져내 구원할 것이다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/isaiah/46.html">📖 이사야 46장 4절</a>
+              <a class="verse-ref-link" href="/read/isaiah/46.html#v4">📖 이사야 46장 4절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="너희가 노년에 이르기까지 내가 그리하겠고 백발이 되기까지 내가 너희를 품을 것이라 내가 지었은즉 안을 것이요 품을 것이요 구하여 내리라
+[쉬운 풀이] 너희가 늙어 백발이 될 때까지도 나는 여전히 동일하게 너희를 품을 것이요, 너희 머리카락이 하얗게 샐 때까지도 내가 너희를 등에 업어 돌볼 것이다! 내가 너희를 손수 지었으니 내가 너희를 품에 안을 것이요, 내가 너희를 업어 지켜주며 위험에서 건져내 구원할 것이다!
+— 이사야 46장 4절 (넛지성경 https://hmkim829.github.io/read/isaiah/46.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">8</span>
           <div class="verse-content">
             <p class="krv-text">내가 산을 향하여 눈을 들리라 나의 도움이 어디서 올꼬</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_healing_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">내가 산들을 향하여 눈을 높이 듭니다. 나의 참된 도움이 과연 어디에서 오겠습니까?</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/121.html">📖 시편 121편 1절</a>
+              <a class="verse-ref-link" href="/read/psalms/121.html#v1">📖 시편 121편 1절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="내가 산을 향하여 눈을 들리라 나의 도움이 어디서 올꼬
+[쉬운 풀이] 내가 산들을 향하여 눈을 높이 듭니다. 나의 참된 도움이 과연 어디에서 오겠습니까?
+— 시편 121편 1절 (넛지성경 https://hmkim829.github.io/read/psalms/121.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -255,5 +320,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

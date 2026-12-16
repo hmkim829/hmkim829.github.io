@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -88,11 +129,14 @@
           <div class="verse-content">
             <p class="krv-text">아침에 나로 주의 인자한 말씀을 듣게 하소서 내가 주를 의뢰함이니이다 나의 다닐 길을 알게 하소서 내가 내 영혼을 주께 받듦이니이다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">아침마다 주의 한결같은 사랑의 음성을 내게 들려주십시오! 내가 오직 주님만을 굳게 신뢰하기 때문입니다. 내가 마땅히 걸어가야 할 올바른 길을 내게 똑똑히 알려 주십시오. 내가 내 온 영혼을 주께 온전히 올려 드리기 때문입니다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/143.html">📖 시편 143편 8절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/psalms/143.html#v8">📖 시편 143편 8절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="아침에 나로 주의 인자한 말씀을 듣게 하소서 내가 주를 의뢰함이니이다 나의 다닐 길을 알게 하소서 내가 내 영혼을 주께 받듦이니이다
+[쉬운 풀이] 아침마다 주의 한결같은 사랑의 음성을 내게 들려주십시오! 내가 오직 주님만을 굳게 신뢰하기 때문입니다. 내가 마땅히 걸어가야 할 올바른 길을 내게 똑똑히 알려 주십시오. 내가 내 온 영혼을 주께 온전히 올려 드리기 때문입니다.
+— 시편 143편 8절 (넛지성경 https://hmkim829.github.io/read/psalms/143.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -103,11 +147,14 @@
           <div class="verse-content">
             <p class="krv-text">여호와의 자비와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">여호와의 무궁하신 인자와 사랑이 끝이 없으시고, 그분의 애끓는 긍휼이 결코 마르지 아니하시므로, 우리가 완전히 진멸되어 망하지 않는 것입니다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/lamentations/3.html">📖 애가 3장 22절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/lamentations/3.html#v22">📖 애가 3장 22절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="여호와의 자비와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다
+[쉬운 풀이] 여호와의 무궁하신 인자와 사랑이 끝이 없으시고, 그분의 애끓는 긍휼이 결코 마르지 아니하시므로, 우리가 완전히 진멸되어 망하지 않는 것입니다!
+— 애가 3장 22절 (넛지성경 https://hmkim829.github.io/read/lamentations/3.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -118,86 +165,104 @@
           <div class="verse-content">
             <p class="krv-text">이것이 아침마다 새로우니 주의 성실이 크도소이다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">이 놀라운 사랑과 긍휼이 아침마다 새롭고 또 새로우니, 주님의 신실하심이 참으로 크고 위대하십니다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/lamentations/3.html">📖 애가 3장 23절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/lamentations/3.html#v23">📖 애가 3장 23절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="이것이 아침마다 새로우니 주의 성실이 크도소이다
+[쉬운 풀이] 이 놀라운 사랑과 긍휼이 아침마다 새롭고 또 새로우니, 주님의 신실하심이 참으로 크고 위대하십니다!
+— 애가 3장 23절 (넛지성경 https://hmkim829.github.io/read/lamentations/3.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">4</span>
           <div class="verse-content">
             <p class="krv-text">주의 말씀은 내 발에 등이요 내 길에 빛이니이다</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_morning_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">주의 말씀은 내 발을 비추는 든든한 등불이요, 내가 걸어가는 앞길을 환히 밝혀주는 찬란한 빛입니다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/119.html">📖 시편 119편 105절</a>
+              <a class="verse-ref-link" href="/read/psalms/119.html#v105">📖 시편 119편 105절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="주의 말씀은 내 발에 등이요 내 길에 빛이니이다
+[쉬운 풀이] 주의 말씀은 내 발을 비추는 든든한 등불이요, 내가 걸어가는 앞길을 환히 밝혀주는 찬란한 빛입니다!
+— 시편 119편 105절 (넛지성경 https://hmkim829.github.io/read/psalms/119.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">5</span>
           <div class="verse-content">
             <p class="krv-text">너의 행사를 여호와께 맡기라 그리하면 너의 경영하는 것이 이루리라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_morning_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">네가 하는 모든 일을 온전히 여호와께 맡겨 드려라! 그리하면 네가 경영하고 계획하는 모든 일이 굳건하게 성취될 것이다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/proverbs/16.html">📖 잠언 16장 3절</a>
+              <a class="verse-ref-link" href="/read/proverbs/16.html#v3">📖 잠언 16장 3절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="너의 행사를 여호와께 맡기라 그리하면 너의 경영하는 것이 이루리라
+[쉬운 풀이] 네가 하는 모든 일을 온전히 여호와께 맡겨 드려라! 그리하면 네가 경영하고 계획하는 모든 일이 굳건하게 성취될 것이다.
+— 잠언 16장 3절 (넛지성경 https://hmkim829.github.io/read/proverbs/16.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">6</span>
           <div class="verse-content">
             <p class="krv-text">너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_morning_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">그러므로 너희는 삶의 우선순위를 바로잡아, 무엇보다 &#x27;먼저 하나님의 나라(그분의 다스림과 뜻)&#x27;와 &#x27;그분의 의&#x27;를 온 맘 다해 구하라! 그리하면 하나님께서 너희가 그토록 염려하던 이 모든 현실의 필요들을 너희에게 덤으로 풍성하게 더해 주실 것이다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/matthew/6.html">📖 마태복음 6장 33절</a>
+              <a class="verse-ref-link" href="/read/matthew/6.html#v33">📖 마태복음 6장 33절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라
+[쉬운 풀이] 그러므로 너희는 삶의 우선순위를 바로잡아, 무엇보다 &#x27;먼저 하나님의 나라(그분의 다스림과 뜻)&#x27;와 &#x27;그분의 의&#x27;를 온 맘 다해 구하라! 그리하면 하나님께서 너희가 그토록 염려하던 이 모든 현실의 필요들을 너희에게 덤으로 풍성하게 더해 주실 것이다.
+— 마태복음 6장 33절 (넛지성경 https://hmkim829.github.io/read/matthew/6.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">7</span>
           <div class="verse-content">
             <p class="krv-text">야곱아 너를 창조하신 여호와께서 이제 말씀하시느니라 이스라엘아 너를 조성하신 자가 이제 말씀하시느니라 너는 두려워 말라 내가 너를 구속하였고 내가 너를 지명하여 불렀나니 너는 내 것이라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_morning_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">야곱아, 너를 창조하신 여호와께서 이제 말씀하신다. 이스라엘아, 너를 모태에서 지으신 분께서 말씀하신다. &#x27;두려워하지 마라! 내가 친히 값을 치르고 너를 구속하였고, 내가 너의 이름을 지명하여 불렀나니 너는 온전히 내 것이다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/isaiah/43.html">📖 이사야 43장 1절</a>
+              <a class="verse-ref-link" href="/read/isaiah/43.html#v1">📖 이사야 43장 1절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="야곱아 너를 창조하신 여호와께서 이제 말씀하시느니라 이스라엘아 너를 조성하신 자가 이제 말씀하시느니라 너는 두려워 말라 내가 너를 구속하였고 내가 너를 지명하여 불렀나니 너는 내 것이라
+[쉬운 풀이] 야곱아, 너를 창조하신 여호와께서 이제 말씀하신다. 이스라엘아, 너를 모태에서 지으신 분께서 말씀하신다. &#x27;두려워하지 마라! 내가 친히 값을 치르고 너를 구속하였고, 내가 너의 이름을 지명하여 불렀나니 너는 온전히 내 것이다!
+— 이사야 43장 1절 (넛지성경 https://hmkim829.github.io/read/isaiah/43.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">8</span>
           <div class="verse-content">
             <p class="krv-text">돈을 사랑치 말고 있는 바를 족한 줄로 알라 그가 친히 말씀하시기를 내가 과연 너희를 버리지 아니하고 과연 너희를 떠나지 아니하리라 하셨느니라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_morning_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">돈을 사랑하지 말고, 지금 가지고 있는 것으로 만족하십시오. 주님께서 친히 말씀하시기를 &#x27;내가 결코 너를 떠나지 아니하고, 너를 절대로 버리지 아니하리라&#x27; 하셨기 때문입니다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/hebrews/13.html">📖 히브리서 13장 5절</a>
+              <a class="verse-ref-link" href="/read/hebrews/13.html#v5">📖 히브리서 13장 5절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="돈을 사랑치 말고 있는 바를 족한 줄로 알라 그가 친히 말씀하시기를 내가 과연 너희를 버리지 아니하고 과연 너희를 떠나지 아니하리라 하셨느니라
+[쉬운 풀이] 돈을 사랑하지 말고, 지금 가지고 있는 것으로 만족하십시오. 주님께서 친히 말씀하시기를 &#x27;내가 결코 너를 떠나지 아니하고, 너를 절대로 버리지 아니하리라&#x27; 하셨기 때문입니다.
+— 히브리서 13장 5절 (넛지성경 https://hmkim829.github.io/read/hebrews/13.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -255,5 +320,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

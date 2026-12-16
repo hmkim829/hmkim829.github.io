@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -88,11 +129,14 @@
           <div class="verse-content">
             <p class="krv-text">항상 기뻐하라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">항상 기뻐하십시오!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/1thessalonians/5.html">📖 데살로니가전서 5장 16절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/1thessalonians/5.html#v16">📖 데살로니가전서 5장 16절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="항상 기뻐하라
+[쉬운 풀이] 항상 기뻐하십시오!
+— 데살로니가전서 5장 16절 (넛지성경 https://hmkim829.github.io/read/1thessalonians/5.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -103,11 +147,14 @@
           <div class="verse-content">
             <p class="krv-text">쉬지 말고 기도하라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">쉬지 말고 기도하십시오!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/1thessalonians/5.html">📖 데살로니가전서 5장 17절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/1thessalonians/5.html#v17">📖 데살로니가전서 5장 17절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="쉬지 말고 기도하라
+[쉬운 풀이] 쉬지 말고 기도하십시오!
+— 데살로니가전서 5장 17절 (넛지성경 https://hmkim829.github.io/read/1thessalonians/5.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -118,86 +165,104 @@
           <div class="verse-content">
             <p class="krv-text">범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">모든 일에 감사하십시오! 이것이 그리스도 예수 안에서 여러분을 향하신 하나님의 뜻입니다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/1thessalonians/5.html">📖 데살로니가전서 5장 18절 맛보기 →</a>
+              <a class="verse-ref-link" href="/read/1thessalonians/5.html#v18">📖 데살로니가전서 5장 18절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라
+[쉬운 풀이] 모든 일에 감사하십시오! 이것이 그리스도 예수 안에서 여러분을 향하신 하나님의 뜻입니다!
+— 데살로니가전서 5장 18절 (넛지성경 https://hmkim829.github.io/read/1thessalonians/5.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">4</span>
           <div class="verse-content">
             <p class="krv-text">여호와께 감사하라 그는 선하시며 그 인자하심이 영원함이로다</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_gratitude_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">여호와께 감사하라! 그분은 참으로 선하시며, 그분의 한결같은 사랑은 영원무궁하시도다.</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/136.html">📖 시편 136편 1절</a>
+              <a class="verse-ref-link" href="/read/psalms/136.html#v1">📖 시편 136편 1절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="여호와께 감사하라 그는 선하시며 그 인자하심이 영원함이로다
+[쉬운 풀이] 여호와께 감사하라! 그분은 참으로 선하시며, 그분의 한결같은 사랑은 영원무궁하시도다.
+— 시편 136편 1절 (넛지성경 https://hmkim829.github.io/read/psalms/136.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">5</span>
           <div class="verse-content">
             <p class="krv-text">내 영혼아 여호와를 송축하며 그 모든 은택을 잊지 말찌어다</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_gratitude_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">내 영혼아, 여호와를 찬양하며, 주께서 베풀어 주신 그 모든 한없는 은혜를 결코 잊지 마라!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/psalms/103.html">📖 시편 103편 2절</a>
+              <a class="verse-ref-link" href="/read/psalms/103.html#v2">📖 시편 103편 2절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="내 영혼아 여호와를 송축하며 그 모든 은택을 잊지 말찌어다
+[쉬운 풀이] 내 영혼아, 여호와를 찬양하며, 주께서 베풀어 주신 그 모든 한없는 은혜를 결코 잊지 마라!
+— 시편 103편 2절 (넛지성경 https://hmkim829.github.io/read/psalms/103.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">6</span>
           <div class="verse-content">
             <p class="krv-text">우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_gratitude_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">우리는 이 흔들리지 않는 진리를 확신합니다. 하나님을 진심으로 사랑하는 사람들, 곧 그분의 영원하고 선하신 목적과 계획에 따라 부르심을 받은 사람들에게는, 인생의 온갖 기쁨과 슬픔, 성공과 시련 등 모든 일들이 결국에는 서로 맞물리고 합력하여 궁극적인 최선의 선을 이루어냅니다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/romans/8.html">📖 로마서 8장 28절</a>
+              <a class="verse-ref-link" href="/read/romans/8.html#v28">📖 로마서 8장 28절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라
+[쉬운 풀이] 우리는 이 흔들리지 않는 진리를 확신합니다. 하나님을 진심으로 사랑하는 사람들, 곧 그분의 영원하고 선하신 목적과 계획에 따라 부르심을 받은 사람들에게는, 인생의 온갖 기쁨과 슬픔, 성공과 시련 등 모든 일들이 결국에는 서로 맞물리고 합력하여 궁극적인 최선의 선을 이루어냅니다!
+— 로마서 8장 28절 (넛지성경 https://hmkim829.github.io/read/romans/8.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">7</span>
           <div class="verse-content">
             <p class="krv-text">아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_gratitude_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">아무것도 염려하지 마십시오! 오직 모든 일에 감사하는 마음으로 기도와 간구를 올리며, 여러분이 필요로 하는 모든 것을 하나님께 솔직하게 아뢰십시오!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/philippians/4.html">📖 빌립보서 4장 6절</a>
+              <a class="verse-ref-link" href="/read/philippians/4.html#v6">📖 빌립보서 4장 6절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라
+[쉬운 풀이] 아무것도 염려하지 마십시오! 오직 모든 일에 감사하는 마음으로 기도와 간구를 올리며, 여러분이 필요로 하는 모든 것을 하나님께 솔직하게 아뢰십시오!
+— 빌립보서 4장 6절 (넛지성경 https://hmkim829.github.io/read/philippians/4.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="verse-card">
+      <article class="verse-card preview">
         <div class="verse-row">
           <span class="verse-num">8</span>
           <div class="verse-content">
             <p class="krv-text">여호와의 자비와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다</p>
-            <div class="nudge-locked">
-              <span class="nudge-locked-text">🔒 쉬운 현대어 풀이는 앱에서 무료 제공</span>
-              <a class="nudge-locked-btn" href="/download/?src=topic_gratitude_lock">앱에서 보기 →</a>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">여호와의 무궁하신 인자와 사랑이 끝이 없으시고, 그분의 애끓는 긍휼이 결코 마르지 아니하시므로, 우리가 완전히 진멸되어 망하지 않는 것입니다!</p>
             </div>
             <div class="verse-actions">
-              <a class="verse-ref-link" href="/read/lamentations/3.html">📖 애가 3장 22절</a>
+              <a class="verse-ref-link" href="/read/lamentations/3.html#v22">📖 애가 3장 22절 전체 장 읽기 →</a>
+              <button type="button" class="btn-copy" data-copy="여호와의 자비와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다
+[쉬운 풀이] 여호와의 무궁하신 인자와 사랑이 끝이 없으시고, 그분의 애끓는 긍휼이 결코 마르지 아니하시므로, 우리가 완전히 진멸되어 망하지 않는 것입니다!
+— 애가 3장 22절 (넛지성경 https://hmkim829.github.io/read/lamentations/3.html)">📋 말씀 복사</button>
             </div>
           </div>
         </div>
@@ -255,5 +320,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

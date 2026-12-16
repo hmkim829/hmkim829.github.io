@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>시편 2편 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경</title>
-  <meta name="description" content="시편 2편 (시편 2장) 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 12절은 넛지성경 앱에서 무료 제공. &quot;어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?&quot;">
+  <title>시편 2편 개역한글 · 쉬운 현대어 풀이 | 넛지성경</title>
+  <meta name="description" content="시편 2편 (시편 2장) 개역한글 전체(12절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?&quot;">
   <link rel="canonical" href="https://hmkim829.github.io/read/psalms/2.html">
   <link rel="alternate" type="application/rss+xml" title="넛지성경 RSS" href="https://hmkim829.github.io/rss.xml">
   <meta property="og:site_name" content="넛지성경">
-  <meta property="og:title" content="시편 2편 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta property="og:description" content="시편 2편 (시편 2장) 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 12절은 넛지성경 앱에서 무료 제공. &quot;어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?&quot;">
+  <meta property="og:title" content="시편 2편 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta property="og:description" content="시편 2편 (시편 2장) 개역한글 전체(12절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?&quot;">
   <meta property="og:url" content="https://hmkim829.github.io/read/psalms/2.html">
   <meta property="og:image" content="https://hmkim829.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="시편 2편 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta name="twitter:description" content="시편 2편 (시편 2장) 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 12절은 넛지성경 앱에서 무료 제공. &quot;어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?&quot;">
+  <meta name="twitter:title" content="시편 2편 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta name="twitter:description" content="시편 2편 (시편 2장) 개역한글 전체(12절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?&quot;">
   <meta name="twitter:image" content="https://hmkim829.github.io/og-card.png">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -54,7 +95,7 @@
     });
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "성경 66권", "item": "https://hmkim829.github.io/read/"}, {"@type": "ListItem", "position": 3, "name": "시편", "item": "https://hmkim829.github.io/read/psalms/"}, {"@type": "ListItem", "position": 4, "name": "시편 2편", "item": "https://hmkim829.github.io/read/psalms/2.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "시편 2편 개역한글 및 쉬운 현대어 풀이", "description": "시편 2편 (시편 2장) 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 12절은 넛지성경 앱에서 무료 제공. \"어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/psalms/2.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "시편 2편 개역한글 및 쉬운 현대어 풀이", "description": "시편 2편 (시편 2장) 개역한글 전체(12절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. \"어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/psalms/2.html"}</script>
 </head>
 <body>
   <nav class="site-nav">
@@ -77,9 +118,9 @@
     </div>
 
     <header class="page-header">
-      <div class="badge">구약성경 · 시편 2편 · 총 12절 (앞 3절 맛보기)</div>
+      <div class="badge">구약성경 · 시편 2편 · 총 12절</div>
       <h1 class="page-title">시편 2편 개역한글 · 쉬운 현대어 풀이</h1>
-      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~3절 맛보기)를 비교해 보세요. 전체 본문과 쉬운 풀이는 앱에서 무료로 제공됩니다.</p>
+      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~5절 맛보기)를 나란히 비교하며 읽어보세요.</p>
     </header>
 
     <section class="verse-list">
@@ -89,8 +130,14 @@
           <div class="verse-content">
             <p class="krv-text">어찌하여 열방이 분노하며 민족들이 허사를 경영하는고</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="어찌하여 열방이 분노하며 민족들이 허사를 경영하는고
+[쉬운 풀이] 어찌하여 세상 모든 나라들이 분노하며, 뭇 민족들이 헛된 음모를 꾸미는가?
+— 시편 2편 1절 (넛지성경 https://hmkim829.github.io/read/psalms/2.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -101,8 +148,14 @@
           <div class="verse-content">
             <p class="krv-text">세상의 군왕들이 나서며 관원들이 서로 꾀하여 여호와와 그 기름 받은 자를 대적하며</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">세상의 군왕들이 일제히 들고일어나며, 권력자들이 한데 모여 여호와와 그분의 기름 부음 받은 왕을 대적하여 말하기를,</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="세상의 군왕들이 나서며 관원들이 서로 꾀하여 여호와와 그 기름 받은 자를 대적하며
+[쉬운 풀이] 세상의 군왕들이 일제히 들고일어나며, 권력자들이 한데 모여 여호와와 그분의 기름 부음 받은 왕을 대적하여 말하기를,
+— 시편 2편 2절 (넛지성경 https://hmkim829.github.io/read/psalms/2.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -113,50 +166,129 @@
           <div class="verse-content">
             <p class="krv-text">우리가 그 맨 것을 끊고 그 결박을 벗어 버리자 하도다</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">&quot;그들이 우리를 맨 사슬을 끊어 버리고, 그들의 결박을 우리에게서 훌훌 벗어던져 버리자!&quot; 하는구나.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="우리가 그 맨 것을 끊고 그 결박을 벗어 버리자 하도다
+[쉬운 풀이] &quot;그들이 우리를 맨 사슬을 끊어 버리고, 그들의 결박을 우리에게서 훌훌 벗어던져 버리자!&quot; 하는구나.
+— 시편 2편 3절 (넛지성경 https://hmkim829.github.io/read/psalms/2.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v4">
+        <div class="verse-row">
+          <span class="verse-num">4</span>
+          <div class="verse-content">
+            <p class="krv-text">하늘에 계신 자가 웃으심이여 주께서 저희를 비웃으시리로다</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">하늘 보좌에 앉으신 분께서 웃으시며, 주께서 그들을 비웃으시는도다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="하늘에 계신 자가 웃으심이여 주께서 저희를 비웃으시리로다
+[쉬운 풀이] 하늘 보좌에 앉으신 분께서 웃으시며, 주께서 그들을 비웃으시는도다.
+— 시편 2편 4절 (넛지성경 https://hmkim829.github.io/read/psalms/2.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v5">
+        <div class="verse-row">
+          <span class="verse-num">5</span>
+          <div class="verse-content">
+            <p class="krv-text">그 때에 분을 발하며 진노하사 저희를 놀래어 이르시기를</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">마침내 그분께서 큰 분노를 터뜨리시며 진노로 그들을 깜짝 놀라게 하시며 이렇게 선포하실 것이다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="그 때에 분을 발하며 진노하사 저희를 놀래어 이르시기를
+[쉬운 풀이] 마침내 그분께서 큰 분노를 터뜨리시며 진노로 그들을 깜짝 놀라게 하시며 이렇게 선포하실 것이다.
+— 시편 2편 5절 (넛지성경 https://hmkim829.github.io/read/psalms/2.html)">📋 복사</button>
             </div>
           </div>
         </div>
       </article>
     </section>
 
-    <div class="locked-preview-wrap">
-      <div class="locked-preview-list">
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">4</span>
-            <div class="verse-content">
-              <p class="krv-text">하늘에 계신 자가 웃으심이여 주께서 저희를 비웃으시리로다</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 시편 2편 4절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">5</span>
-            <div class="verse-content">
-              <p class="krv-text">그 때에 분을 발하며 진노하사 저희를 놀래어 이르시기를</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 시편 2편 5절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="locked-preview-fade">
-        <span class="locked-pill">🔒 나머지 9절(4~12절)은 앱에서 무료로 이어보기</span>
-      </div>
+    <section class="cta-card">
+      <h2>시편 2편 나머지 7절의 쉬운 풀이도 바로 읽어보세요</h2>
+      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 시편 2편 전체(12절)와 성경 66권의 쉬운 현대어 풀이를 <strong>무료·오프라인</strong>으로 보실 수 있습니다.</p>
+      <a href="/download/?src=read_psalms_2_mid" class="btn-primary">📱 넛지성경 앱에서 전체 쉬운 풀이 보기</a>
+    </section>
+
+    <div class="section-divider">
+      <h2>시편 2편 6~12절 (개역한글 원문)</h2>
+      <span>쉬운 풀이는 앱에서 무료 제공</span>
     </div>
+    <section class="verse-list">
+      <article class="verse-card" id="v6">
+        <div class="verse-row">
+          <span class="verse-num">6</span>
+          <div class="verse-content">
+            <p class="krv-text">내가 나의 왕을 내 거룩한 산 시온에 세웠다 하시리로다</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v7">
+        <div class="verse-row">
+          <span class="verse-num">7</span>
+          <div class="verse-content">
+            <p class="krv-text">내가 영을 전하노라 여호와께서 내게 이르시되 너는 내 아들이라 오늘날 내가 너를 낳았도다</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v8">
+        <div class="verse-row">
+          <span class="verse-num">8</span>
+          <div class="verse-content">
+            <p class="krv-text">내게 구하라 내가 열방을 유업으로 주리니 네 소유가 땅 끝까지 이르리로다</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v9">
+        <div class="verse-row">
+          <span class="verse-num">9</span>
+          <div class="verse-content">
+            <p class="krv-text">네가 철장으로 저희를 깨뜨림이여 질그릇 같이 부수리라 하시도다</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v10">
+        <div class="verse-row">
+          <span class="verse-num">10</span>
+          <div class="verse-content">
+            <p class="krv-text">그런즉 군왕들아 너희는 지혜를 얻으며 세상의 관원들아 교훈을 받을지어다</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v11">
+        <div class="verse-row">
+          <span class="verse-num">11</span>
+          <div class="verse-content">
+            <p class="krv-text">여호와를 경외함으로 섬기고 떨며 즐거워할지어다</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v12">
+        <div class="verse-row">
+          <span class="verse-num">12</span>
+          <div class="verse-content">
+            <p class="krv-text">그 아들에게 입맞추라 그렇지 아니하면 진노하심으로 너희가 길에서 망하리니 그 진노가 급하심이라 여호와를 의지하는 자는 다 복이 있도다</p>
+          </div>
+        </div>
+      </article>
+    </section>
 
     <section class="cta-card">
-      <h2>시편 2편 나머지 9절을 앱에서 막힘없이 읽어보세요</h2>
-      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 시편 2편 전체(12절)와 성경 66권의 개역한글 · 쉬운 현대어 풀이를 <strong>회원가입 없이 무료·오프라인</strong>으로 보실 수 있습니다.</p>
-      <a href="/download/?src=read_psalms_2_mid" class="btn-primary">📱 넛지성경 앱에서 전체 12절 이어보기</a>
+      <h2>매일 말씀 묵상과 통독, 넛지성경 앱으로 시작하세요</h2>
+      <p>개역한글 &amp; 넛지 AI 쉬운 성경 나란히 보기 · 0.01초 전권 검색 · 30일/100일/1년 맞춤 통독 플랜 · 큰글자 &amp; 다크모드 무료 지원</p>
+      <a href="/download/?src=read_psalms_2_bottom" class="btn-primary">넛지성경 무료 다운로드</a>
     </section>
 
     <nav class="chapter-nav" aria-label="성경 장 이동">
@@ -191,5 +323,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

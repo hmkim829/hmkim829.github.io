@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>신명기 34장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경</title>
-  <meta name="description" content="신명기 34장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 12절은 넛지성경 앱에서 무료 제공. &quot;모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세...&quot;">
+  <title>신명기 34장 개역한글 · 쉬운 현대어 풀이 | 넛지성경</title>
+  <meta name="description" content="신명기 34장 개역한글 전체(12절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세...&quot;">
   <link rel="canonical" href="https://hmkim829.github.io/read/deuteronomy/34.html">
   <link rel="alternate" type="application/rss+xml" title="넛지성경 RSS" href="https://hmkim829.github.io/rss.xml">
   <meta property="og:site_name" content="넛지성경">
-  <meta property="og:title" content="신명기 34장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta property="og:description" content="신명기 34장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 12절은 넛지성경 앱에서 무료 제공. &quot;모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세...&quot;">
+  <meta property="og:title" content="신명기 34장 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta property="og:description" content="신명기 34장 개역한글 전체(12절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세...&quot;">
   <meta property="og:url" content="https://hmkim829.github.io/read/deuteronomy/34.html">
   <meta property="og:image" content="https://hmkim829.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="신명기 34장 개역한글 · 쉬운 현대어 풀이 맛보기 | 넛지성경">
-  <meta name="twitter:description" content="신명기 34장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 12절은 넛지성경 앱에서 무료 제공. &quot;모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세...&quot;">
+  <meta name="twitter:title" content="신명기 34장 개역한글 · 쉬운 현대어 풀이 | 넛지성경">
+  <meta name="twitter:description" content="신명기 34장 개역한글 전체(12절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. &quot;모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세...&quot;">
   <meta name="twitter:image" content="https://hmkim829.github.io/og-card.png">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,15 +31,56 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
         if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
           var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
           gtag('event', 'click_app_download', {
             link_url: href,
             link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
             page_path: window.location.pathname,
             transport_type: 'beacon'
           });
@@ -54,7 +95,7 @@
     });
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "성경 66권", "item": "https://hmkim829.github.io/read/"}, {"@type": "ListItem", "position": 3, "name": "신명기", "item": "https://hmkim829.github.io/read/deuteronomy/"}, {"@type": "ListItem", "position": 4, "name": "신명기 34장", "item": "https://hmkim829.github.io/read/deuteronomy/34.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "신명기 34장 개역한글 및 쉬운 현대어 풀이", "description": "신명기 34장 개역한글과 넛지 AI 쉬운 현대어 풀이 맛보기(1~3절). 전체 12절은 넛지성경 앱에서 무료 제공. \"모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세...\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/deuteronomy/34.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "신명기 34장 개역한글 및 쉬운 현대어 풀이", "description": "신명기 34장 개역한글 전체(12절) 본문과 넛지 AI 쉬운 현대어 풀이 대조. \"모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세...\"", "inLanguage": "ko", "author": {"@type": "Organization", "name": "넛지성경"}, "publisher": {"@type": "Organization", "name": "넛지성경", "logo": {"@type": "ImageObject", "url": "https://hmkim829.github.io/icon.png"}}, "mainEntityOfPage": "https://hmkim829.github.io/read/deuteronomy/34.html"}</script>
 </head>
 <body>
   <nav class="site-nav">
@@ -77,9 +118,9 @@
     </div>
 
     <header class="page-header">
-      <div class="badge">구약성경 · 신명기 34장 · 총 12절 (앞 3절 맛보기)</div>
+      <div class="badge">구약성경 · 신명기 34장 · 총 12절</div>
       <h1 class="page-title">신명기 34장 개역한글 · 쉬운 현대어 풀이</h1>
-      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~3절 맛보기)를 비교해 보세요. 전체 본문과 쉬운 풀이는 앱에서 무료로 제공됩니다.</p>
+      <p class="page-desc">정통 개역한글 본문과 넛지 AI 쉬운 현대어 풀이(1~5절 맛보기)를 나란히 비교하며 읽어보세요.</p>
     </header>
 
     <section class="verse-list">
@@ -89,8 +130,14 @@
           <div class="verse-content">
             <p class="krv-text">모세가 모압 평지에서 느보산에 올라 여리고 맞은편 비스가산 꼭대기에 이르매 여호와께서 길르앗 온 땅을 단까지 보이시고</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세의 눈앞에 활짝 펼쳐 보여 주셨습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="모세가 모압 평지에서 느보산에 올라 여리고 맞은편 비스가산 꼭대기에 이르매 여호와께서 길르앗 온 땅을 단까지 보이시고
+[쉬운 풀이] 모세가 모압 평야에서 느보산으로 올라가 여리고 맞은편 비스가산 꼭대기에 이르렀습니다. 그러자 여호와께서 길르앗 온 땅을 단에 이르기까지 모세의 눈앞에 활짝 펼쳐 보여 주셨습니다.
+— 신명기 34장 1절 (넛지성경 https://hmkim829.github.io/read/deuteronomy/34.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -101,8 +148,14 @@
           <div class="verse-content">
             <p class="krv-text">또 온 납달리와 에브라임과 므낫세의 땅과 서해까지의 유다 온 땅과</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">또 납달리 온 땅과 에브라임과 므낫세의 땅, 그리고 저 서쪽 지중해 바다에 이르는 유다 온 땅과,</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="또 온 납달리와 에브라임과 므낫세의 땅과 서해까지의 유다 온 땅과
+[쉬운 풀이] 또 납달리 온 땅과 에브라임과 므낫세의 땅, 그리고 저 서쪽 지중해 바다에 이르는 유다 온 땅과,
+— 신명기 34장 2절 (넛지성경 https://hmkim829.github.io/read/deuteronomy/34.html)">📋 복사</button>
             </div>
           </div>
         </div>
@@ -113,50 +166,129 @@
           <div class="verse-content">
             <p class="krv-text">남방과 종려의 성읍 여리고 골짜기 평지를 소알까지 보이시고</p>
             <div class="nudge-box">
-              <span class="nudge-tag">✨ 넛지 쉬운 풀이 맛보기</span>
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
               <p class="nudge-text">남방 네게브 사막과 종려나무의 성읍 여리고 골짜기 평야를 저 소알에 이르기까지 다 보여 주셨습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="남방과 종려의 성읍 여리고 골짜기 평지를 소알까지 보이시고
+[쉬운 풀이] 남방 네게브 사막과 종려나무의 성읍 여리고 골짜기 평야를 저 소알에 이르기까지 다 보여 주셨습니다.
+— 신명기 34장 3절 (넛지성경 https://hmkim829.github.io/read/deuteronomy/34.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v4">
+        <div class="verse-row">
+          <span class="verse-num">4</span>
+          <div class="verse-content">
+            <p class="krv-text">여호와께서 그에게 이르시되 이는 내가 아브라함과 이삭과 야곱에게 맹세하여 그 후손에게 주리라 한 땅이라 내가 네 눈으로 보게 하였거니와 너는 그리로 건너가지 못하리라 하시매</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">여호와께서 모세에게 말씀하셨습니다. &quot;이곳이 바로 내가 아브라함과 이삭과 야곱에게 엄숙히 맹세하여 &#x27;내가 너의 후손에게 이 땅을 주겠다&#x27;라고 약속했던 바로 그 땅이다. 내가 네 두 눈으로 이 땅을 똑똑히 바라보게 해 주었으나, 너는 저 요단강을 건너 그리로 들어가지 못할 것이다.&quot;</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="여호와께서 그에게 이르시되 이는 내가 아브라함과 이삭과 야곱에게 맹세하여 그 후손에게 주리라 한 땅이라 내가 네 눈으로 보게 하였거니와 너는 그리로 건너가지 못하리라 하시매
+[쉬운 풀이] 여호와께서 모세에게 말씀하셨습니다. &quot;이곳이 바로 내가 아브라함과 이삭과 야곱에게 엄숙히 맹세하여 &#x27;내가 너의 후손에게 이 땅을 주겠다&#x27;라고 약속했던 바로 그 땅이다. 내가 네 두 눈으로 이 땅을 똑똑히 바라보게 해 주었으나, 너는 저 요단강을 건너 그리로 들어가지 못할 것이다.&quot;
+— 신명기 34장 4절 (넛지성경 https://hmkim829.github.io/read/deuteronomy/34.html)">📋 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card preview" id="v5">
+        <div class="verse-row">
+          <span class="verse-num">5</span>
+          <div class="verse-content">
+            <p class="krv-text">이에 여호와의 종 모세가 여호와의 말씀대로 모압 땅에서 죽어</p>
+            <div class="nudge-box">
+              <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
+              <p class="nudge-text">그리하여 여호와의 신실한 종 모세는, 여호와의 말씀대로 모압 땅에서 숨을 거두었습니다.</p>
+            </div>
+            <div class="verse-actions">
+              <span></span>
+              <button type="button" class="btn-copy" data-copy="이에 여호와의 종 모세가 여호와의 말씀대로 모압 땅에서 죽어
+[쉬운 풀이] 그리하여 여호와의 신실한 종 모세는, 여호와의 말씀대로 모압 땅에서 숨을 거두었습니다.
+— 신명기 34장 5절 (넛지성경 https://hmkim829.github.io/read/deuteronomy/34.html)">📋 복사</button>
             </div>
           </div>
         </div>
       </article>
     </section>
 
-    <div class="locked-preview-wrap">
-      <div class="locked-preview-list">
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">4</span>
-            <div class="verse-content">
-              <p class="krv-text">여호와께서 그에게 이르시되 이는 내가 아브라함과 이삭과 야곱에게 …</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 신명기 34장 4절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="verse-card" aria-hidden="true">
-          <div class="verse-row">
-            <span class="verse-num">5</span>
-            <div class="verse-content">
-              <p class="krv-text">이에 여호와의 종 모세가 여호와의 말씀대로 모압 땅에서 죽어</p>
-              <div class="nudge-box">
-                <span class="nudge-tag">✨ 넛지 쉬운 풀이</span>
-                <p class="nudge-text">넛지성경 앱에서 신명기 34장 5절의 쉬운 현대어 풀이를 무료로 이어서 보실 수 있습니다.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="locked-preview-fade">
-        <span class="locked-pill">🔒 나머지 9절(4~12절)은 앱에서 무료로 이어보기</span>
-      </div>
+    <section class="cta-card">
+      <h2>신명기 34장 나머지 7절의 쉬운 풀이도 바로 읽어보세요</h2>
+      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 신명기 34장 전체(12절)와 성경 66권의 쉬운 현대어 풀이를 <strong>무료·오프라인</strong>으로 보실 수 있습니다.</p>
+      <a href="/download/?src=read_deuteronomy_34_mid" class="btn-primary">📱 넛지성경 앱에서 전체 쉬운 풀이 보기</a>
+    </section>
+
+    <div class="section-divider">
+      <h2>신명기 34장 6~12절 (개역한글 원문)</h2>
+      <span>쉬운 풀이는 앱에서 무료 제공</span>
     </div>
+    <section class="verse-list">
+      <article class="verse-card" id="v6">
+        <div class="verse-row">
+          <span class="verse-num">6</span>
+          <div class="verse-content">
+            <p class="krv-text">벧브올 맞은편 모압 땅에 있는 골짜기에 장사되었고 오늘까지 그 묘를 아는 자 없으니라</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v7">
+        <div class="verse-row">
+          <span class="verse-num">7</span>
+          <div class="verse-content">
+            <p class="krv-text">모세의 죽을 때 나이 일백 이십세나 그 눈이 흐리지 아니하였고 기력이 쇠하지 아니하였더라</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v8">
+        <div class="verse-row">
+          <span class="verse-num">8</span>
+          <div class="verse-content">
+            <p class="krv-text">이스라엘 자손이 모압 평지에서 애곡하는 기한이 맟도록 모세를 위하여 삼십일을 애곡하니라</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v9">
+        <div class="verse-row">
+          <span class="verse-num">9</span>
+          <div class="verse-content">
+            <p class="krv-text">모세가 눈의 아들 여호수아에게 안수하였으므로 그에게 지혜의 신이 충만하니 이스라엘 자손이 여호와께서 모세에게 명하신대로 여호수아의 말을 순종하였더라</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v10">
+        <div class="verse-row">
+          <span class="verse-num">10</span>
+          <div class="verse-content">
+            <p class="krv-text">그 후에는 이스라엘에 모세와 같은 선지자가 일어나지 못하였나니 모세는 여호와께서 대면하여 아시던 자요</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v11">
+        <div class="verse-row">
+          <span class="verse-num">11</span>
+          <div class="verse-content">
+            <p class="krv-text">여호와께서 그를 애굽 땅에 보내사 바로와 그 모든 신하와 그 온 땅에 모든 이적과 기사와</p>
+          </div>
+        </div>
+      </article>
+      <article class="verse-card" id="v12">
+        <div class="verse-row">
+          <span class="verse-num">12</span>
+          <div class="verse-content">
+            <p class="krv-text">모든 큰 권능과 위엄을 행하게 하시매 온 이스라엘 목전에서 그것을 행한 자더라</p>
+          </div>
+        </div>
+      </article>
+    </section>
 
     <section class="cta-card">
-      <h2>신명기 34장 나머지 9절을 앱에서 막힘없이 읽어보세요</h2>
-      <p>어려운 옛날 한자어와 문맥이 한 번에 이해되시나요?<br><strong>넛지성경 앱</strong>에서는 신명기 34장 전체(12절)와 성경 66권의 개역한글 · 쉬운 현대어 풀이를 <strong>회원가입 없이 무료·오프라인</strong>으로 보실 수 있습니다.</p>
-      <a href="/download/?src=read_deuteronomy_34_mid" class="btn-primary">📱 넛지성경 앱에서 전체 12절 이어보기</a>
+      <h2>매일 말씀 묵상과 통독, 넛지성경 앱으로 시작하세요</h2>
+      <p>개역한글 &amp; 넛지 AI 쉬운 성경 나란히 보기 · 0.01초 전권 검색 · 30일/100일/1년 맞춤 통독 플랜 · 큰글자 &amp; 다크모드 무료 지원</p>
+      <a href="/download/?src=read_deuteronomy_34_bottom" class="btn-primary">넛지성경 무료 다운로드</a>
     </section>
 
     <nav class="chapter-nav" aria-label="성경 장 이동">
@@ -191,5 +323,34 @@
       <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "복사 완료 ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
