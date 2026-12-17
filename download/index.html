@@ -113,6 +113,13 @@
       <h1>넛지성경 무료 설치</h1>
       <p class="subtitle">어려운 개역한글 바로 아래에서<br><strong>쉬운 현대어 풀이</strong>를 나란히 읽어보세요.</p>
       <div id="statusBanner" class="status-banner"></div>
+      <div id="pcQrCard" class="pc-qr-card">
+        <div class="qr-frame">
+          <img id="pcQrImg" alt="넛지성경 앱 설치 QR 코드" width="152" height="152" onerror="this.closest('.pc-qr-card').style.display='none'">
+        </div>
+        <div class="qr-title">📱 스마트폰 카메라로 스캔해 바로 설치</div>
+        <div class="qr-desc">Android · iPhone을 자동 인식해 스토어로 바로 연결됩니다.</div>
+      </div>
       <div class="store-stack">
         <a id="androidBtn" href="https://play.google.com/store/apps/details?id=com.boazlab.nudgebible&referrer=utm_source%3Dweb_seo%26utm_medium%3Dreferral%26utm_campaign%3Ddownload_page" class="btn-primary">Google Play에서 무료 다운로드 (Android)</a>
         <a id="iosBtn" href="https://apps.apple.com/kr/app/id6843676686" class="btn-primary">App Store에서 무료 다운로드 (iPhone)</a>
@@ -166,41 +173,40 @@
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       var banner = document.getElementById("statusBanner");
 
-      if (isAndroid) {
-        banner.style.display = "block";
-        banner.innerHTML = "Android 기기가 감지되었습니다. <strong>Google Play 스토어</strong>로 이동합니다...";
+      function redirectWithEvent(targetOs, targetUrl) {
+        var redirected = false;
+        function doRedirect() {
+          if (redirected) return;
+          redirected = true;
+          window.location.href = targetUrl;
+        }
         if (typeof gtag === "function") {
           gtag("event", "auto_redirect_store", {
-            target_os: "android",
+            target_os: targetOs,
             link_source: rawSrc,
             utm_source: utmSource,
             utm_medium: utmMedium,
             utm_campaign: utmCampaign,
             utm_content: utmContent,
-            transport_type: "beacon"
+            transport_type: "beacon",
+            event_callback: doRedirect,
+            event_timeout: 900
           });
+          setTimeout(doRedirect, 900);
+        } else {
+          setTimeout(doRedirect, 350);
         }
-        setTimeout(function () {
-          window.location.href = androidUrl;
-        }, 350);
+      }
+
+      if (isAndroid) {
+        banner.style.display = "block";
+        banner.innerHTML = "Android 기기가 감지되었습니다. <strong>Google Play 스토어</strong>로 이동합니다...";
+        redirectWithEvent("android", androidUrl);
       } else if (isIOS) {
         banner.style.display = "block";
         if (IOS_LIVE) {
           banner.innerHTML = "iPhone/iPad 기기가 감지되었습니다. <strong>Apple App Store</strong>로 이동합니다...";
-          if (typeof gtag === "function") {
-            gtag("event", "auto_redirect_store", {
-              target_os: "ios",
-              link_source: rawSrc,
-              utm_source: utmSource,
-              utm_medium: utmMedium,
-              utm_campaign: utmCampaign,
-              utm_content: utmContent,
-              transport_type: "beacon"
-            });
-          }
-          setTimeout(function () {
-            window.location.href = IOS_URL;
-          }, 350);
+          redirectWithEvent("ios", IOS_URL);
         } else {
           if (typeof gtag === "function") {
             gtag("event", "ios_prelaunch_visit", {
@@ -211,6 +217,21 @@
             });
           }
           banner.innerHTML = "<strong>iOS 버전이 현재 Apple App Store 심사 중</strong>입니다. 곧 오픈될 예정이니, 그동안 아래 <strong>웹 성경 읽기</strong>로 쉬운 풀이를 먼저 체험해 보세요!";
+        }
+      } else {
+        var qrCard = document.getElementById("pcQrCard");
+        var qrImg = document.getElementById("pcQrImg");
+        if (qrCard && qrImg) {
+          var qrParams = [
+            "src=pc_qr",
+            "utm_source=" + encodeURIComponent(utmSource),
+            "utm_medium=" + encodeURIComponent(utmMedium),
+            "utm_campaign=" + encodeURIComponent(utmCampaign)
+          ];
+          if (utmContent) qrParams.push("utm_content=" + encodeURIComponent(utmContent));
+          var qrTarget = "https://hmkim829.github.io/download/?" + qrParams.join("&");
+          qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=168x168&margin=4&data=" + encodeURIComponent(qrTarget);
+          qrCard.style.display = "block";
         }
       }
     })();

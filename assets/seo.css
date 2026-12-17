@@ -778,6 +778,45 @@ a {
   color: var(--text-muted);
 }
 
+.pc-qr-card {
+  display: none;
+  margin: 0 auto 20px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.pc-qr-card .qr-frame {
+  display: inline-flex;
+  padding: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  margin-bottom: 10px;
+}
+
+.pc-qr-card .qr-frame img {
+  width: 152px;
+  height: 152px;
+  border-radius: 4px;
+  margin: 0;
+  box-shadow: none;
+  display: block;
+}
+
+.pc-qr-card .qr-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.pc-qr-card .qr-desc {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  word-break: keep-all;
+}
+
 @media (max-width: 600px) {
   .verse-card {
     padding: 15px 15px;
