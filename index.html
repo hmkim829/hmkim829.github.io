@@ -383,9 +383,9 @@
         /* Screenshot Showcase */
         .screenshot-track {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-            max-width: 780px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+            max-width: 960px;
             margin: 0 auto;
         }
 
@@ -559,16 +559,7 @@
             text-decoration: underline;
         }
 
-        @media (max-width: 680px) {
-            .hero {
-                padding: 40px 0 34px;
-            }
-            .demo-shell {
-                padding: 18px 16px;
-            }
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 860px) {
             .screenshot-track {
                 display: flex;
                 gap: 14px;
@@ -578,8 +569,20 @@
                 -webkit-overflow-scrolling: touch;
             }
             .screenshot-card {
-                flex: 0 0 210px;
+                flex: 0 0 198px;
                 scroll-snap-align: start;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .hero {
+                padding: 40px 0 34px;
+            }
+            .demo-shell {
+                padding: 18px 16px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
             }
             .section {
                 margin-bottom: 54px;
@@ -751,16 +754,24 @@
             </div>
             <div class="screenshot-track">
                 <figure class="screenshot-card">
-                    <img src="screenshots/store_screenshot_1.jpg?v=20261219" alt="개역·AI 비교 및 장별 미리보기" loading="lazy">
+                    <img src="screenshots/store_screenshot_1.jpg?v=20261219b" alt="개역·AI 비교 및 장별 미리보기" loading="lazy">
                     <figcaption class="screenshot-caption">개역·AI 비교 · 장별 미리보기</figcaption>
                 </figure>
                 <figure class="screenshot-card">
-                    <img src="screenshots/store_screenshot_2.jpg?v=20261219" alt="초고속 전권 검색" loading="lazy">
+                    <img src="screenshots/store_screenshot_2.jpg?v=20261219b" alt="초고속 전권 검색" loading="lazy">
                     <figcaption class="screenshot-caption">0.01초 초고속 전권 검색</figcaption>
                 </figure>
                 <figure class="screenshot-card">
-                    <img src="screenshots/store_screenshot_3.jpg?v=20261219" alt="66권 성경읽기표" loading="lazy">
+                    <img src="screenshots/store_screenshot_3.jpg?v=20261219b" alt="66권 성경읽기표" loading="lazy">
                     <figcaption class="screenshot-caption">66권 성경읽기표</figcaption>
+                </figure>
+                <figure class="screenshot-card">
+                    <img src="screenshots/store_screenshot_4.jpg?v=20261219b" alt="3가지 번역 보기 모드" loading="lazy">
+                    <figcaption class="screenshot-caption">3가지 번역 보기 모드</figcaption>
+                </figure>
+                <figure class="screenshot-card">
+                    <img src="screenshots/store_screenshot_5.jpg?v=20261219b" alt="감성 말씀카드 공유" loading="lazy">
+                    <figcaption class="screenshot-caption">감성 말씀카드 공유</figcaption>
                 </figure>
             </div>
         </section>
