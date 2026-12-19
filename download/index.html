@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>넛지성경 무료 다운로드 (Android · iOS) | AI 쉬운 성경 &amp; 맞춤 통독</title>
+  <title>넛지성경 무료 다운로드 (Android · iOS) | 개역한글 · AI 쉬운 성경</title>
   <meta name="description" content="어려운 개역한글을 쉬운 현대어로 나란히 읽는 넛지성경 앱. Android Google Play 및 iOS App Store 통합 다운로드 페이지.">
   <link rel="canonical" href="https://hmkim829.github.io/download/">
   <link rel="alternate" type="application/rss+xml" title="넛지성경 RSS" href="https://hmkim829.github.io/rss.xml">
   <meta property="og:site_name" content="넛지성경">
-  <meta property="og:title" content="넛지성경 무료 다운로드 (Android · iOS) | AI 쉬운 성경 &amp; 맞춤 통독">
+  <meta property="og:title" content="넛지성경 무료 다운로드 (Android · iOS) | 개역한글 · AI 쉬운 성경">
   <meta property="og:description" content="어려운 개역한글을 쉬운 현대어로 나란히 읽는 넛지성경 앱. Android Google Play 및 iOS App Store 통합 다운로드 페이지.">
   <meta property="og:url" content="https://hmkim829.github.io/download/">
   <meta property="og:image" content="https://hmkim829.github.io/og-card.png">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="넛지성경 무료 다운로드 (Android · iOS) | AI 쉬운 성경 &amp; 맞춤 통독">
+  <meta name="twitter:title" content="넛지성경 무료 다운로드 (Android · iOS) | 개역한글 · AI 쉬운 성경">
   <meta name="twitter:description" content="어려운 개역한글을 쉬운 현대어로 나란히 읽는 넛지성경 앱. Android Google Play 및 iOS App Store 통합 다운로드 페이지.">
   <meta name="twitter:image" content="https://hmkim829.github.io/og-card.png">
   <link rel="icon" type="image/png" href="/icon.png">
@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/seo.css">
+  <script>(function(){try{if(localStorage.getItem('nudge_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GYFE9LDEL"></script>
   <script>
@@ -96,17 +97,23 @@
   </script>
 </head>
 <body style="padding-bottom: 0;">
-  <nav class="site-nav">
-    <a href="/" class="brand">
-      <img src="/icon.png" alt="넛지성경" class="brand-icon">
-      <span class="brand-title">넛지성경</span>
-    </a>
-    <div class="nav-actions">
-      <a href="/topics/" class="nav-link">주제별 말씀</a>
-      <a href="/read/" class="nav-link">성경 66권</a>
-      <a href="/download/?src=download_nav" class="btn-nav">앱 무료 설치</a>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="/" class="brand">
+        <img src="/icon.png" alt="넛지성경" class="brand-icon">
+        <span class="brand-title">넛지성경</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/topics/" class="nav-link">주제별</a>
+        <a href="/read/" class="nav-link">성경 66권</a>
+        <button type="button" class="theme-toggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환" onclick="(function(){var d=document.documentElement;var dark=d.getAttribute('data-theme')==='dark';if(dark){d.removeAttribute('data-theme');try{localStorage.setItem('nudge_theme','light');}catch(e){}}else{d.setAttribute('data-theme','dark');try{localStorage.setItem('nudge_theme','dark');}catch(e){}}})()">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="/download/?src=download_nav" class="btn-nav">앱 설치</a>
+      </div>
     </div>
-  </nav>
+  </header>
   <main class="container">
     <div class="download-box">
       <img src="/icon.png" alt="넛지성경">
@@ -117,16 +124,16 @@
         <div id="pcQrFrame" class="qr-frame">
           <img id="pcQrImg" alt="넛지성경 앱 설치 QR 코드" width="152" height="152" onerror="var f=document.getElementById('pcQrFrame');if(f)f.style.display='none';">
         </div>
-        <div class="qr-title">📱 스마트폰 카메라로 스캔해 바로 설치</div>
+        <div class="qr-title">스마트폰 카메라로 스캔해 바로 설치</div>
         <div class="qr-desc">Android · iPhone을 자동 인식해 스토어로 바로 연결됩니다.</div>
-        <button id="copyDownloadLinkBtn" type="button" class="pc-copy-btn">🔗 설치 링크 복사하기</button>
+        <button id="copyDownloadLinkBtn" type="button" class="pc-copy-btn">설치 링크 복사하기</button>
       </div>
       <div class="store-stack">
         <a id="androidBtn" href="https://play.google.com/store/apps/details?id=com.boazlab.nudgebible&referrer=utm_source%3Dweb_seo%26utm_medium%3Dreferral%26utm_campaign%3Ddownload_page" class="btn-primary">Google Play에서 무료 다운로드 (Android)</a>
         <a id="iosBtn" href="https://apps.apple.com/kr/app/id6843676686" class="btn-primary">App Store에서 무료 다운로드 (iPhone)</a>
-        <a href="/read/" class="btn-secondary">📖 웹에서 성경 66권 먼저 읽어보기</a>
+        <a href="/read/" class="btn-secondary">웹에서 성경 66권 먼저 읽어보기</a>
       </div>
-      <p class="store-note">오프라인 읽기 · 0.01초 초고속 검색 · 맞춤형 통독 플랜 · 큰글자/다크모드 지원</p>
+      <p class="store-note">오프라인 66권 무료 · 0.01초 전권 검색 · 66권 성경읽기표 · 큰글자·다크모드</p>
     </div>
   </main>
   <footer class="site-footer">
@@ -249,7 +256,7 @@
         if (copyBtn) {
           var defaultLabel = copyBtn.textContent;
           function markCopied() {
-            copyBtn.textContent = "✅ 복사 완료! 카톡·메모로 폰에 보내세요";
+            copyBtn.textContent = "복사 완료 · 카톡·메모로 폰에 보내세요";
             copyBtn.classList.add("copied");
             if (typeof gtag === "function") {
               gtag("event", "copy_download_link", {

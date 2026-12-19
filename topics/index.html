@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/seo.css">
+  <script>(function(){try{if(localStorage.getItem('nudge_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GYFE9LDEL"></script>
   <script>
@@ -97,41 +98,47 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "넛지성경", "item": "https://hmkim829.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주제별 말씀", "item": "https://hmkim829.github.io/topics/"}]}</script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="/" class="brand">
-      <img src="/icon.png" alt="넛지성경" class="brand-icon">
-      <span class="brand-title">넛지성경</span>
-    </a>
-    <div class="nav-actions">
-      <a href="/topics/" class="nav-link">주제별 말씀</a>
-      <a href="/read/" class="nav-link">성경 66권</a>
-      <a href="/download/?src=topics_hub" class="btn-nav">앱 무료 설치</a>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="/" class="brand">
+        <img src="/icon.png" alt="넛지성경" class="brand-icon">
+        <span class="brand-title">넛지성경</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/topics/" class="nav-link">주제별</a>
+        <a href="/read/" class="nav-link">성경 66권</a>
+        <button type="button" class="theme-toggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환" onclick="(function(){var d=document.documentElement;var dark=d.getAttribute('data-theme')==='dark';if(dark){d.removeAttribute('data-theme');try{localStorage.setItem('nudge_theme','light');}catch(e){}}else{d.setAttribute('data-theme','dark');try{localStorage.setItem('nudge_theme','dark');}catch(e){}}})()">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="/download/?src=topics_hub" class="btn-nav">앱 설치</a>
+      </div>
     </div>
-  </nav>
+  </header>
   <main class="container">
     <div class="breadcrumb">
       <a href="/">홈</a><span>›</span><span>주제별 성경구절</span>
     </div>
 
     <header class="page-header">
-      <div class="badge">🌿 상황별 큐레이션 · 개역한글 &amp; 쉬운 현대어 대조</div>
+      <div class="badge">상황별 큐레이션 · 개역한글 &amp; 쉬운 현대어</div>
       <h1 class="page-title">상황·주제별 성경구절 모음</h1>
       <p class="page-desc">지금 마음과 상황에 꼭 맞는 성경 말씀을 개역한글 원문과 넛지 AI 쉬운 현대어 풀이로 함께 묵상해 보세요. 말씀 복사 버튼으로 카카오톡에 바로 나누실 수 있습니다.</p>
     </header>
 
     <section class="topic-grid">
-      <a class="topic-card" href="/topics/comfort.html"><span class="topic-icon">🌿</span><strong>힘들고 지칠 때 위로</strong><span>마음이 무겁고 삶에 지쳤을 때, 하나님의 따뜻한 위로를 쉬운 현대어로 깊이 묵상해 보세요.</span></a>
-      <a class="topic-card" href="/topics/anxiety.html"><span class="topic-icon">🕊️</span><strong>불안·두려움·염려</strong><span>걱정과 두려움이 밀려올 때 마음을 붙잡아 주는 평안의 말씀을 개역한글과 쉬운 현대어로 함께 읽으세요.</span></a>
-      <a class="topic-card" href="/topics/sleep.html"><span class="topic-icon">🌙</span><strong>잠 안 올 때 · 밤 묵상</strong><span>하루의 염려를 내려놓고 주님의 품 안에서 깊은 단잠을 청하는 밤 묵상 말씀 모음입니다.</span></a>
-      <a class="topic-card" href="/topics/gratitude.html"><span class="topic-icon">🙏</span><strong>감사와 찬양</strong><span>일상의 작은 은혜를 돌아보며 감사의 고백을 올려드리는 성경 말씀을 쉬운 현대어로 만나보세요.</span></a>
-      <a class="topic-card" href="/topics/healing.html"><span class="topic-icon">💙</span><strong>아플 때 · 건강과 치유</strong><span>몸과 마음이 연약할 때 치유와 회복을 약속하신 하나님의 말씀을 붙잡고 기도해 보세요.</span></a>
-      <a class="topic-card" href="/topics/courage.html"><span class="topic-icon">🔥</span><strong>새로운 시작 · 용기</strong><span>중요한 시험, 면접, 새로운 출발을 앞두고 담대한 믿음과 힘을 주는 성경 말씀입니다.</span></a>
-      <a class="topic-card" href="/topics/love.html"><span class="topic-icon">❤️</span><strong>하나님의 사랑</strong><span>나를 끝까지 사랑하시는 하나님의 마음과 사랑의 본질을 쉬운 현대어로 읽어보세요.</span></a>
-      <a class="topic-card" href="/topics/wisdom.html"><span class="topic-icon">💡</span><strong>지혜와 인도하심</strong><span>앞길이 막막하고 중요한 결정을 내려야 할 때 주님의 지혜를 구하는 말씀 모음입니다.</span></a>
-      <a class="topic-card" href="/topics/family.html"><span class="topic-icon">🏡</span><strong>가족 · 부모 · 자녀</strong><span>사랑하는 가족의 평안과 자녀의 앞길을 축복하며 함께 나누기 좋은 성경 말씀입니다.</span></a>
-      <a class="topic-card" href="/topics/prayer.html"><span class="topic-icon">✨</span><strong>기도 응답과 믿음</strong><span>간절한 기도의 자리에서 주님의 응답 약속을 붙드는 믿음의 말씀 모음입니다.</span></a>
-      <a class="topic-card" href="/topics/blessing.html"><span class="topic-icon">🌟</span><strong>축복과 은혜</strong><span>카톡으로 안부를 전하거나 소중한 이의 생일·새해를 축복할 때 나누기 좋은 말씀입니다.</span></a>
-      <a class="topic-card" href="/topics/morning.html"><span class="topic-icon">🌅</span><strong>아침 · 새벽 묵상</strong><span>매일 아침 새로운 은혜로 하루를 시작하게 해주는 짧고 힘 있는 성경 말씀 모음입니다.</span></a>
+      <a class="topic-card" href="/topics/comfort.html"><strong>힘들고 지칠 때 위로</strong><span>마음이 무겁고 삶에 지쳤을 때, 하나님의 따뜻한 위로를 쉬운 현대어로 깊이 묵상해 보세요.</span></a>
+      <a class="topic-card" href="/topics/anxiety.html"><strong>불안·두려움·염려</strong><span>걱정과 두려움이 밀려올 때 마음을 붙잡아 주는 평안의 말씀을 개역한글과 쉬운 현대어로 함께 읽으세요.</span></a>
+      <a class="topic-card" href="/topics/sleep.html"><strong>잠 안 올 때 · 밤 묵상</strong><span>하루의 염려를 내려놓고 주님의 품 안에서 깊은 단잠을 청하는 밤 묵상 말씀 모음입니다.</span></a>
+      <a class="topic-card" href="/topics/gratitude.html"><strong>감사와 찬양</strong><span>일상의 작은 은혜를 돌아보며 감사의 고백을 올려드리는 성경 말씀을 쉬운 현대어로 만나보세요.</span></a>
+      <a class="topic-card" href="/topics/healing.html"><strong>아플 때 · 건강과 치유</strong><span>몸과 마음이 연약할 때 치유와 회복을 약속하신 하나님의 말씀을 붙잡고 기도해 보세요.</span></a>
+      <a class="topic-card" href="/topics/courage.html"><strong>새로운 시작 · 용기</strong><span>중요한 시험, 면접, 새로운 출발을 앞두고 담대한 믿음과 힘을 주는 성경 말씀입니다.</span></a>
+      <a class="topic-card" href="/topics/love.html"><strong>하나님의 사랑</strong><span>나를 끝까지 사랑하시는 하나님의 마음과 사랑의 본질을 쉬운 현대어로 읽어보세요.</span></a>
+      <a class="topic-card" href="/topics/wisdom.html"><strong>지혜와 인도하심</strong><span>앞길이 막막하고 중요한 결정을 내려야 할 때 주님의 지혜를 구하는 말씀 모음입니다.</span></a>
+      <a class="topic-card" href="/topics/family.html"><strong>가족 · 부모 · 자녀</strong><span>사랑하는 가족의 평안과 자녀의 앞길을 축복하며 함께 나누기 좋은 성경 말씀입니다.</span></a>
+      <a class="topic-card" href="/topics/prayer.html"><strong>기도 응답과 믿음</strong><span>간절한 기도의 자리에서 주님의 응답 약속을 붙드는 믿음의 말씀 모음입니다.</span></a>
+      <a class="topic-card" href="/topics/blessing.html"><strong>축복과 은혜</strong><span>카톡으로 안부를 전하거나 소중한 이의 생일·새해를 축복할 때 나누기 좋은 말씀입니다.</span></a>
+      <a class="topic-card" href="/topics/morning.html"><strong>아침 · 새벽 묵상</strong><span>매일 아침 새로운 은혜로 하루를 시작하게 해주는 짧고 힘 있는 성경 말씀 모음입니다.</span></a>
     </section>
 
     <section class="cta-card">
@@ -145,8 +152,8 @@
       <div class="sticky-info">
         <img src="/icon.png" alt="넛지성경 아이콘">
         <div class="sticky-text">
-          <strong>넛지성경 — 쉬운 AI 성경 대조</strong>
-          <span>66권 전체 쉬운 풀이 · 오프라인 무료 · 큰글자</span>
+          <strong>넛지성경</strong>
+          <span>개역한글 · 쉬운 현대어 대조 · 오프라인 무료</span>
         </div>
       </div>
       <a href="/download/?src=topics_hub_sticky" class="sticky-btn">무료 설치</a>

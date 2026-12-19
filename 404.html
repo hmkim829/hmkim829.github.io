@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/seo.css">
+  <script>(function(){try{if(localStorage.getItem('nudge_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GYFE9LDEL"></script>
   <script>
@@ -112,25 +113,31 @@
       }
     })();
   </script>
-  <nav class="site-nav">
-    <a href="/" class="brand">
-      <img src="/icon.png" alt="넛지성경" class="brand-icon">
-      <span class="brand-title">넛지성경</span>
-    </a>
-    <div class="nav-actions">
-      <a href="/topics/" class="nav-link">주제별 말씀</a>
-      <a href="/read/" class="nav-link">성경 66권</a>
-      <a href="/download/?src=404_nav" class="btn-nav">앱 무료 설치</a>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="/" class="brand">
+        <img src="/icon.png" alt="넛지성경" class="brand-icon">
+        <span class="brand-title">넛지성경</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/topics/" class="nav-link">주제별</a>
+        <a href="/read/" class="nav-link">성경 66권</a>
+        <button type="button" class="theme-toggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환" onclick="(function(){var d=document.documentElement;var dark=d.getAttribute('data-theme')==='dark';if(dark){d.removeAttribute('data-theme');try{localStorage.setItem('nudge_theme','light');}catch(e){}}else{d.setAttribute('data-theme','dark');try{localStorage.setItem('nudge_theme','dark');}catch(e){}}})()">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="/download/?src=404_nav" class="btn-nav">앱 설치</a>
+      </div>
     </div>
-  </nav>
+  </header>
   <main class="container">
     <div class="download-box">
       <img src="/icon.png" alt="넛지성경">
       <h1>페이지를 찾을 수 없어요</h1>
       <p class="subtitle">주소가 변경되었거나 삭제된 페이지입니다.<br>성경 66권 목차에서 원하시는 말씀을 바로 찾아보세요.</p>
       <div class="store-stack">
-        <a href="/read/" class="btn-primary">📖 성경 66권 목차로 이동</a>
-        <a href="/download/?src=404_page" class="btn-secondary">📱 넛지성경 앱 무료 설치</a>
+        <a href="/read/" class="btn-primary">성경 66권 목차로 이동</a>
+        <a href="/download/?src=404_page" class="btn-secondary">넛지성경 앱 무료 설치</a>
       </div>
     </div>
   </main>
