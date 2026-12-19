@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>페이지를 이동하고 있어요 | 넛지성경</title>
+  <meta name="description" content="요청하신 성경 장 페이지로 안내합니다.">
+  <link rel="canonical" href="https://hmkim829.github.io/404.html">
+  <link rel="alternate" type="application/rss+xml" title="넛지성경 RSS" href="https://hmkim829.github.io/rss.xml">
+  <meta property="og:site_name" content="넛지성경">
+  <meta property="og:title" content="페이지를 이동하고 있어요 | 넛지성경">
+  <meta property="og:description" content="요청하신 성경 장 페이지로 안내합니다.">
+  <meta property="og:url" content="https://hmkim829.github.io/404.html">
+  <meta property="og:image" content="https://hmkim829.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="페이지를 이동하고 있어요 | 넛지성경">
+  <meta name="twitter:description" content="요청하신 성경 장 페이지로 안내합니다.">
+  <meta name="twitter:image" content="https://hmkim829.github.io/og-card.png">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/seo.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GYFE9LDEL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9GYFE9LDEL');
+    (function () {
+      function cleanParam(v) {
+        return (v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      }
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var uSrc = cleanParam(sp.get('utm_source'));
+        if (uSrc) {
+          sessionStorage.setItem('nudge_utm', JSON.stringify({
+            utm_source: uSrc,
+            utm_medium: cleanParam(sp.get('utm_medium')) || 'social',
+            utm_campaign: cleanParam(sp.get('utm_campaign')),
+            utm_content: cleanParam(sp.get('utm_content'))
+          }));
+        }
+      } catch (err) {}
+      window.__getNudgeUtm = function () {
+        try {
+          var raw = sessionStorage.getItem('nudge_utm');
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      };
+    })();
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) {
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('/download/') !== -1) {
+          var savedUtm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          if (savedUtm && savedUtm.utm_source && href.indexOf('utm_source=') === -1) {
+            var sep = href.indexOf('?') === -1 ? '?' : '&';
+            var q = 'utm_source=' + encodeURIComponent(savedUtm.utm_source);
+            if (savedUtm.utm_medium) q += '&utm_medium=' + encodeURIComponent(savedUtm.utm_medium);
+            if (savedUtm.utm_campaign) q += '&utm_campaign=' + encodeURIComponent(savedUtm.utm_campaign);
+            if (savedUtm.utm_content) q += '&utm_content=' + encodeURIComponent(savedUtm.utm_content);
+            href = href + sep + q;
+            a.setAttribute('href', href);
+          }
+        }
+        if (href.indexOf('/download/') !== -1 || href.indexOf('play.google.com') !== -1 || href.indexOf('apps.apple.com') !== -1) {
+          var srcMatch = href.match(/[?&]src=([^&]+)/);
+          var utm = window.__getNudgeUtm ? window.__getNudgeUtm() : null;
+          gtag('event', 'click_app_download', {
+            link_url: href,
+            link_source: srcMatch ? decodeURIComponent(srcMatch[1]) : 'direct_store',
+            utm_source: utm && utm.utm_source ? utm.utm_source : '',
+            utm_campaign: utm && utm.utm_campaign ? utm.utm_campaign : '',
+            utm_content: utm && utm.utm_content ? utm.utm_content : '',
+            page_path: window.location.pathname,
+            transport_type: 'beacon'
+          });
+        }
+      }
+      var copyBtn = e.target && e.target.closest ? e.target.closest('.btn-copy') : null;
+      if (copyBtn) {
+        gtag('event', 'web_copy_verse', {
+          page_path: window.location.pathname
+        });
+      }
+    });
+  </script>
+</head>
+<body style="padding-bottom: 0;">
+  <script>
+    (function () {
+      var path = window.location.pathname || "";
+      var readMatch = path.match(/^\/read\/([a-z0-9]+)\/(\d+)\/?$/i);
+      if (readMatch) {
+        var target = "/read/" + readMatch[1].toLowerCase() + "/" + readMatch[2] + ".html" + window.location.search + window.location.hash;
+        window.location.replace(target);
+        return;
+      }
+      var topicMatch = path.match(/^\/topics\/([a-z0-9_-]+)\/?$/i);
+      if (topicMatch && topicMatch[1].toLowerCase() !== "index") {
+        var topicTarget = "/topics/" + topicMatch[1].toLowerCase() + ".html" + window.location.search + window.location.hash;
+        window.location.replace(topicTarget);
+      }
+    })();
+  </script>
+  <nav class="site-nav">
+    <a href="/" class="brand">
+      <img src="/icon.png" alt="넛지성경" class="brand-icon">
+      <span class="brand-title">넛지성경</span>
+    </a>
+    <div class="nav-actions">
+      <a href="/topics/" class="nav-link">주제별 말씀</a>
+      <a href="/read/" class="nav-link">성경 66권</a>
+      <a href="/download/?src=404_nav" class="btn-nav">앱 무료 설치</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="download-box">
+      <img src="/icon.png" alt="넛지성경">
+      <h1>페이지를 찾을 수 없어요</h1>
+      <p class="subtitle">주소가 변경되었거나 삭제된 페이지입니다.<br>성경 66권 목차에서 원하시는 말씀을 바로 찾아보세요.</p>
+      <div class="store-stack">
+        <a href="/read/" class="btn-primary">📖 성경 66권 목차로 이동</a>
+        <a href="/download/?src=404_page" class="btn-secondary">📱 넛지성경 앱 무료 설치</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 HM Lab · 넛지성경 (Nudge Bible). 개역한글(1961, 퍼블릭 도메인) 및 넛지 AI 현대어 풀이 제공.</p>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <span>•</span>
+      <a href="/topics/">주제별 말씀</a>
+      <span>•</span>
+      <a href="/read/">성경 66권 목차</a>
+      <span>•</span>
+      <a href="/download/?src=footer">앱 다운로드</a>
+      <span>•</span>
+      <a href="https://treasure-lake-184.notion.site/Nudge-Bible-3cca460f68b680fb9956fa3163e7a033" target="_blank" rel="noopener">개인정보처리방침</a>
+    </div>
+  </footer>
+</body>
+</html>
