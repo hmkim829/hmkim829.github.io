@@ -382,17 +382,14 @@
 
         /* Screenshot Showcase */
         .screenshot-track {
-            display: flex;
-            gap: 14px;
-            overflow-x: auto;
-            padding: 4px 2px 14px;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 780px;
+            margin: 0 auto;
         }
 
         .screenshot-card {
-            flex: 0 0 212px;
-            scroll-snap-align: start;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 18px;
@@ -572,8 +569,17 @@
             .features-grid {
                 grid-template-columns: 1fr;
             }
+            .screenshot-track {
+                display: flex;
+                gap: 14px;
+                overflow-x: auto;
+                padding: 4px 2px 14px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+            }
             .screenshot-card {
-                flex: 0 0 186px;
+                flex: 0 0 210px;
+                scroll-snap-align: start;
             }
             .section {
                 margin-bottom: 54px;
@@ -745,24 +751,16 @@
             </div>
             <div class="screenshot-track">
                 <figure class="screenshot-card">
-                    <img src="screenshots/store_screenshot_1.jpg" alt="개역한글과 넛지 AI 쉬운 풀이 함께 보기" loading="lazy">
-                    <figcaption class="screenshot-caption">함께 보기 · 3가지 모드</figcaption>
+                    <img src="screenshots/store_screenshot_1.jpg" alt="개역·AI 비교 및 장별 미리보기" loading="lazy">
+                    <figcaption class="screenshot-caption">개역·AI 비교 · 장별 미리보기</figcaption>
                 </figure>
                 <figure class="screenshot-card">
                     <img src="screenshots/store_screenshot_2.jpg" alt="초고속 전권 검색" loading="lazy">
-                    <figcaption class="screenshot-caption">0.01초 전권 검색</figcaption>
+                    <figcaption class="screenshot-caption">0.01초 초고속 전권 검색</figcaption>
                 </figure>
                 <figure class="screenshot-card">
                     <img src="screenshots/store_screenshot_3.jpg" alt="66권 성경읽기표" loading="lazy">
                     <figcaption class="screenshot-caption">66권 성경읽기표</figcaption>
-                </figure>
-                <figure class="screenshot-card">
-                    <img src="screenshots/store_screenshot_4.jpg" alt="형광펜 및 구절 메모" loading="lazy">
-                    <figcaption class="screenshot-caption">형광펜 · 북마크 · 메모</figcaption>
-                </figure>
-                <figure class="screenshot-card">
-                    <img src="screenshots/store_screenshot_5.jpg" alt="큰글자 조절 및 다크모드" loading="lazy">
-                    <figcaption class="screenshot-caption">큰글자 · 다크모드</figcaption>
                 </figure>
             </div>
         </section>
