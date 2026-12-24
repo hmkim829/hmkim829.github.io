@@ -1193,6 +1193,36 @@ html[data-theme="dark"] .pc-copy-btn.copied {
   margin-bottom: 10px;
 }
 
+body.no-sticky-bar {
+  padding-bottom: 0;
+}
+
+.btn-pending {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.section-more-link {
+  font-size: 12.5px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.section-more-link:hover {
+  text-decoration: underline;
+}
+
+.guide-one-liner {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.verse-list--spaced {
+  margin-bottom: 24px;
+}
+
 @media (max-width: 600px) {
   .guide-card {
     padding: 16px 16px;
